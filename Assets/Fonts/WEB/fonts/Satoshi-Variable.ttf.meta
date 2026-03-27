@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: f5f6cfccfda3af3439e55a726b06225c
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Satoshi Variable
+  fontNames:
+  - Satoshi Variable
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 25c5f30b7a50f884aaacc631ec61f214, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

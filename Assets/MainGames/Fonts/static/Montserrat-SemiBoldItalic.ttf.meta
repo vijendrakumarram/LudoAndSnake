@@ -1,0 +1,38 @@
+fileFormatVersion: 2
+guid: c84d0a47c5e1bec4e8ce82ab7adda389
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Montserrat
+  fontNames:
+  - Montserrat
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 2029ead0555efca4eaa426410fc1da3d, type: 3}
+  - {fileID: 12800000, guid: d65026a14ba1f57448c6aec2420094d0, type: 3}
+  - {fileID: 12800000, guid: a7004824ca8e0b2428cbd22824799771, type: 3}
+  - {fileID: 12800000, guid: 152c9664d286c864da6ff00041258bc6, type: 3}
+  - {fileID: 12800000, guid: 53c9bbb663a8a9b4888408cf8a9f8603, type: 3}
+  - {fileID: 12800000, guid: a89641e62c444bc43859e657942f4503, type: 3}
+  - {fileID: 12800000, guid: 31501c27732bea24fbfb3ae0790d852e, type: 3}
+  - {fileID: 12800000, guid: 0ab332474be899847959bb3f3fc4f131, type: 3}
+  - {fileID: 12800000, guid: 016a11572983d6843ae17ee7ae0584b0, type: 3}
+  - {fileID: 12800000, guid: 35abbd97dacfdd949b6bfe8a79c9ebe6, type: 3}
+  - {fileID: 12800000, guid: f088ca789d51bde4eba2b05bb4925b22, type: 3}
+  - {fileID: 12800000, guid: 3094efd88a374734b9ceabd9b4173934, type: 3}
+  - {fileID: 12800000, guid: e5c60e0ad23234946bac0289bef56434, type: 3}
+  - {fileID: 12800000, guid: 28e32eadcef04de438a1cbfcb4d479b6, type: 3}
+  - {fileID: 12800000, guid: 26e73a4e78d12a248b17730be68a2b64, type: 3}
+  - {fileID: 12800000, guid: 02e69f5f587c9904e82ad045c38260cc, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

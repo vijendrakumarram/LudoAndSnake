@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "252422283246",
+    "project_id": "ludoalsi",
+    "storage_bucket": "ludoalsi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:252422283246:android:51101a6bb9f0b1dcd7b8ff",
+        "android_client_info": {
+          "package_name": "com.innova.khelmaster"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "252422283246-7smjbbmjqra52a5o2gt6m8h4jhk5bupm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCiEI03AqjzfLrtw_yzcy-UuKq9TskShUE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "252422283246-7smjbbmjqra52a5o2gt6m8h4jhk5bupm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

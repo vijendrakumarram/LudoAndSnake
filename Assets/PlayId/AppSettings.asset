@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 872c59c30a4e87c4282196f2835d5d0a, type: 3}
+  m_Name: AppSettings
+  m_EditorClassIdentifier: Assembly-CSharp:Assets.SimpleSignIn.PlayId.Scripts:SpriteCollection
+  InvoiceNumber: 
+  SecretKey: dc14be92666649fea46c71d30b0f4061
+  ClientId: 74f4be4018ae4871a5ec5f808552e383
+  Name: Ludo Dalsai
+  Icon: {fileID: 2800000, guid: 5928af31fa3cb0343b22bab5cfd9b10b, type: 3}
+  RedirectUriWhitelist:
+  - ' com.innova.ludoalsai:/*'
+  Leaderboards: []
+  RemoteConfig: '{"difficulty":10,"reward":5}'
+  PricingPlan: 0
+  UserCount: 59

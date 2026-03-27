@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: LanguageTable Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: LanguageTable
+  m_TableCollectionNameGuidString: ef722dd6b4255a14180c503b71bfc2d3
+  m_Entries:
+  - m_Id: 19803361280
+    m_Key: 'welcome
+
+'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1873262104576
+    m_Key: login
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37204363530240
+    m_Key: Enter Phone Nymber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56268507009024
+    m_Key: Register
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61789570027520
+    m_Key: create new account
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62549850542080
+    m_Key: Enter Email Id
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64582301208576
+    m_Key: referal inputfield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 66091512451072
+    m_Key: alredy have an account
+    m_Metadata:
+      m_Items: []
+  - m_Id: 66530849017856
+    m_Key: i accept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67244782473216
+    m_Key: Enter full name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14322035389845504
+    m_Key: Home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14322808844668928
+    m_Key: Leaderboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14323604302811136
+    m_Key: Refer & Earn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14325529870028800
+    m_Key: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14618760600047616
+    m_Key: Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14618973062516736
+    m_Key: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14619282342105088
+    m_Key: Vibration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14619597594382336
+    m_Key: Total Match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14619622361747456
+    m_Key: Won Match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14619642657984512
+    m_Key: Money Earned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14660461909725184
+    m_Key: About US
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14660486677090304
+    m_Key: Game History
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14660526808190976
+    m_Key: Kyc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14660550271127552
+    m_Key: Referral History
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14660595565416448
+    m_Key: Transaction History
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14660680701399040
+    m_Key: Terms & Condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14660727874736128
+    m_Key: Refund & Cancellation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14660890282381312
+    m_Key: Help & Support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14660935618613248
+    m_Key: Privacy Policy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14660980682215424
+    m_Key: Clear Cache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14661022189047808
+    m_Key: Logout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14666768196784128
+    m_Key: Responsible Gaming
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14666819707031552
+    m_Key: Fair Play Policy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14733499267239936
+    m_Key: ref1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14733516027678720
+    m_Key: ref2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14733536760123392
+    m_Key: ref3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14735758491340800
+    m_Key: Invite Now
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 32696632375771161
+  references:
+    version: 2
+    RefIds:
+    - rid: 32696632375771161
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1729392514800

@@ -1,0 +1,29 @@
+fileFormatVersion: 2
+guid: 0606a3f1b869c3849a3b7addf2ca3c89
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Satoshi
+  fontNames:
+  - Satoshi
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: a5bb52015e3a51a4d8f77dcdc0a718c6, type: 3}
+  - {fileID: 12800000, guid: a30c27a238c9ce646b87bf2d35a3e0d0, type: 3}
+  - {fileID: 12800000, guid: 20eb9303590386047b20766771992905, type: 3}
+  - {fileID: 12800000, guid: d572cb039a2118049b15c73ff5bf3656, type: 3}
+  - {fileID: 12800000, guid: e37258041b7d21e43be8da656be7e731, type: 3}
+  - {fileID: 12800000, guid: 4188e2bcd9a9a5948b9ddc08671e83b0, type: 3}
+  - {fileID: 12800000, guid: 8180c31fc3a55344f9cbf6202145c2b6, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

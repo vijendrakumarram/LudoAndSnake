@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-String-Tables-Marathi (India) (mr-IN)
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-String-Tables-Marathi (India) (mr-IN)
+  m_Data:
+    m_SerializedData: []
+  m_GUID: d443f8fb8f347d84ab9dee75e89f5dd7
+  m_SerializeEntries:
+  - m_GUID: b821c546a8adb6541ad1450e61467b01
+    m_Address: LanguageTable_mr-IN
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-mr-IN
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 375fabf194418b545be81b7b02fe1646, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 9f6a8be59b409df46b5616cc89530c21, type: 2}
+    - {fileID: 11400000, guid: 3c78de7ccf5e1fd448afd18d7bdf36b4, type: 2}
