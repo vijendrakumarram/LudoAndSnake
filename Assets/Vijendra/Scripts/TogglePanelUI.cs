@@ -3,36 +3,49 @@ using UnityEngine.UI;
 
 public class TogglePanelUI : MonoBehaviour
 {
-    public GameObject panel;        // Panel to open/close
-    public Button toggleButton;     // Button reference
-    public Image buttonImage;      // Button image component
+    public GameObject panel;
+    public Button toggleButton;
+    public Image buttonImage;
 
-    public Sprite openSprite;      // Sprite when panel is closed
-    public Sprite closeSprite;     // Sprite when panel is open
+    public Sprite openSprite;
+    public Sprite closeSprite;
 
     private bool isOpen = false;
 
     void Start()
     {
-        // Initial state
         panel.SetActive(false);
         buttonImage.sprite = openSprite;
 
-        // Button click listener
-        toggleButton.onClick.AddListener(TogglePanel);
+        PanelManager.Instance.Register(this);
+
+        toggleButton.onClick.AddListener(OnClick);
     }
 
-    void TogglePanel()
+    void OnClick()
     {
-        isOpen = !isOpen;
+        PanelManager.Instance.TogglePanel(this);
+        //if (isOpen)
+        //{
+        //    Close();
+        //}
+        //else
+        //{
+        //    PanelManager.Instance.TogglePanel(this);
+        //}
+    }
 
-        panel.SetActive(isOpen);
+    public void Open()
+    {
+        isOpen = true;
+        panel.SetActive(true);
+        buttonImage.sprite = closeSprite;
+    }
 
-
-        // Update sprite
-        if (isOpen)
-            buttonImage.sprite = closeSprite;
-        else
-            buttonImage.sprite = openSprite;
+    public void Close()
+    {
+        isOpen = false;
+        panel.SetActive(false);
+        buttonImage.sprite = openSprite;
     }
 }
