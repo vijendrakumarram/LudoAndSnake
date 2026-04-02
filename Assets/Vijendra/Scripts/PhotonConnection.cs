@@ -1,10 +1,11 @@
 using Photon.Pun;
 using Photon.Realtime;
 using UnityEngine;
+using Photon.Voice.PUN;
 
-public class PhotonChatTest : MonoBehaviourPunCallbacks
+public class PhotonConnection : MonoBehaviourPunCallbacks
 {
-    public static PhotonChatTest Instance;
+    public static PhotonConnection Instance;
 
     private void Awake()
     {
@@ -43,12 +44,13 @@ public class PhotonChatTest : MonoBehaviourPunCallbacks
     {
         Debug.Log("No Room ? Creating");
 
-        PhotonNetwork.CreateRoom(null, new RoomOptions { MaxPlayers = 4 });
+        PhotonNetwork.CreateRoom(null, new RoomOptions { MaxPlayers = 4 }); 
     }
 
     public override void OnJoinedRoom()
     {
         Debug.Log("Joined Room: " + PhotonNetwork.CurrentRoom.Name);
+        //PhotonVoiceNetwork.Instance.ConnectAndJoinRoom();
     }
 
     // ==============================
