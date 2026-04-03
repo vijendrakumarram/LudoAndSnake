@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Text.RegularExpressions;
+using System.Collections.Generic;
 
 namespace Edverse
 {
@@ -23,8 +24,9 @@ namespace Edverse
         public TMP_InputField inputField;
 
         [Header("Chat Toggle")]
-        public GameObject msgIndicator;
         public ScrollRect chatScroll;
+
+        public List<ChatMessagePopup> chatMessagePopups;
 
         private void Awake()
         {
@@ -41,7 +43,6 @@ namespace Edverse
 
         private void OnEnable()
         {
-           // msgIndicator.SetActive(false);
             inputField.Select();
             inputField.ActivateInputField();
         }
@@ -79,14 +80,6 @@ namespace Edverse
             ChatManager.Instance.SendChatMessage(message);
         }
 
-        private void OpenChat()
-        {
-            msgIndicator.SetActive(false);
-
-            inputField.Select();
-            inputField.ActivateInputField();
-        }
-
         // My Message
         public void MakeMyMsg(ChatMessage chatMsg)
         {
@@ -110,22 +103,31 @@ namespace Edverse
         // Other Message
         public void MakeOtherMsg(string msg, string nameOfPl)
         {
-            GameObject go = null;
-
-            if (Regex.IsMatch(msg, "<sprite=.*?>"))
+            if (msgContainer.gameObject.activeInHierarchy)
             {
-                go = Instantiate(otherEmojiMsgPrefab, msgContainer);
+                GameObject go = null;
+
+                if (Regex.IsMatch(msg, "<sprite=.*?>"))
+                {
+                    go = Instantiate(otherEmojiMsgPrefab, msgContainer);
+                }
+                else
+                {
+                    go = Instantiate(otherMsgPrefab, msgContainer);
+                }
+
+                go.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = msg;
+                go.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = "@" + nameOfPl;
+
+                IndicateChat();
+                ScrollToBottom();
             }
             else
             {
-                go = Instantiate(otherMsgPrefab, msgContainer);
+                ChatMessagePopup chatMessagePopup = chatMessagePopups[1];
+                chatMessagePopup.gameObject.SetActive(true);
+                chatMessagePopup.SetText(msg);
             }
-
-            go.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = msg;
-            go.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = "@" + nameOfPl;
-
-            IndicateChat();
-            ScrollToBottom();
         }
 
         private void IndicateChat()
