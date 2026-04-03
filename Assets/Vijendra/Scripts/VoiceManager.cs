@@ -1,6 +1,7 @@
 ﻿using Photon.Pun;
 using Photon.Voice.PUN;
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Android;
@@ -14,113 +15,114 @@ public class VoiceManager : MonoBehaviour
     [Header("UI")]
     public Button micButton;
     public Image micButtonImage;
-    public Sprite micOnSprite;
-    public Sprite micOffSprite;
-    public Sprite connectingSprite;
+    public Sprite micOnSprite;   // muted
+    public Sprite micOffSprite;  // speaking
+
+    [Header("Voice Prefab")]
+    public GameObject playerVoicePrefab; // 👈 assign in inspector
 
     public static Action<bool> OnVoiceEnabled;
 
     private bool isMicOn = false;
     private bool isConnected = false;
-    private bool isConnecting = false;
 
-    // 👉 Editor simulation
-    private bool editorMicPermissionGranted = false;
+    private GameObject spawnedVoiceObject;
 
     void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
+        Instance = this;
     }
 
     void Start()
     {
         voiceClient = PunVoiceClient.Instance;
 
-        if (micButton != null)
-            micButton.onClick.AddListener(OnMicButtonClicked);
+        micButton.onClick.AddListener(OnMicClicked);
 
-        voiceClient.Client.StateChanged += OnVoiceStateChanged;
+        if (voiceClient != null && voiceClient.Client != null)
+            voiceClient.Client.StateChanged += OnVoiceStateChanged;
 
+        // ✅ Spawn voice object ONLY for local player
+        SpawnVoiceObject();
+
+        isMicOn = false;
         UpdateUI();
+    }
+
+    void SpawnVoiceObject()
+    {
+        if (spawnedVoiceObject != null) return;
+
+        if (PhotonNetwork.InRoom)
+        {
+            // ✅ Network spawn (BEST)
+            spawnedVoiceObject = PhotonNetwork.Instantiate(
+                playerVoicePrefab.name,
+                Vector3.zero,
+                Quaternion.identity
+            );
+
+            Debug.Log("Voice Prefab Spawned");
+        }
+        else
+        {
+            Debug.LogWarning("Join room first before spawning voice prefab");
+        }
     }
 
     void OnDestroy()
     {
-        if (voiceClient != null)
+        if (voiceClient != null && voiceClient.Client != null)
             voiceClient.Client.StateChanged -= OnVoiceStateChanged;
     }
 
-    void OnMicButtonClicked()
+    void OnMicClicked()
     {
-        Debug.Log("Mic Button Clicked");
-
 #if UNITY_ANDROID
-        // 🔥 Direct permission request (no custom popup)
-        if (!UnityEngine.Android.Permission.HasUserAuthorizedPermission(UnityEngine.Android.Permission.Microphone))
+        if (!Permission.HasUserAuthorizedPermission(Permission.Microphone))
         {
-            UnityEngine.Android.Permission.RequestUserPermission(UnityEngine.Android.Permission.Microphone);
+            Permission.RequestUserPermission(Permission.Microphone);
+            StartCoroutine(WaitForPermission());
             return;
         }
 #endif
-
-        ContinueVoiceLogic();
+        HandleClick();
     }
 
-    void ContinueVoiceLogic()
+    IEnumerator WaitForPermission()
     {
-        if (voiceClient == null) return;
+        while (!Permission.HasUserAuthorizedPermission(Permission.Microphone))
+            yield return null;
 
-        // 🔗 Connect first
-        if (!IsVoiceConnected())
+        HandleClick();
+    }
+
+    void HandleClick()
+    {
+        if (!isConnected)
         {
             if (PhotonNetwork.InRoom)
             {
                 voiceClient.ConnectAndJoinRoom();
-                Debug.Log("Voice Connecting...");
-            }
-            else
-            {
-                Debug.LogWarning("Join room first!");
             }
             return;
         }
 
-        // 🎤 Toggle mic
         isMicOn = !isMicOn;
-
-        Debug.Log("Mic Toggle: " + isMicOn);
-
         OnVoiceEnabled?.Invoke(isMicOn);
-
         UpdateUI();
     }
 
     void OnVoiceStateChanged(Photon.Realtime.ClientState from, Photon.Realtime.ClientState to)
     {
-        Debug.Log($"Voice State: {from} -> {to}");
-
         if (to == Photon.Realtime.ClientState.Joined)
         {
             isConnected = true;
-            isConnecting = false;
-
-            isMicOn = false;
-            OnVoiceEnabled?.Invoke(false);
         }
 
         if (to == Photon.Realtime.ClientState.Disconnected)
         {
             isConnected = false;
-            isConnecting = false;
-
             isMicOn = false;
             OnVoiceEnabled?.Invoke(false);
         }
@@ -132,22 +134,6 @@ public class VoiceManager : MonoBehaviour
     {
         if (micButtonImage == null) return;
 
-        if (isConnecting)
-        {
-            //micButtonImage.sprite = connectingSprite;
-        }
-        else if (!isConnected)
-        {
-            micButtonImage.sprite = micOnSprite;
-        }
-        else
-        {
-            micButtonImage.sprite = isMicOn ? micOffSprite : micOnSprite;
-        }
-    }
-
-    public bool IsVoiceConnected()
-    {
-        return isConnected;
+        micButtonImage.sprite = isMicOn ? micOffSprite : micOnSprite;
     }
 }

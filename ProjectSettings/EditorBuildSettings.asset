@@ -5,31 +5,31 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
+  - enabled: 1
     path: Assets/MainGames/Scenes/Splash.unity
     guid: 2cda990e2423bbf4892e6590ba056729
-  - enabled: 0
+  - enabled: 1
     path: Assets/MainGames/Scenes/Authentication.unity
     guid: 8136d7e2e2e9e15489b73997318e032b
-  - enabled: 0
+  - enabled: 1
     path: Assets/MainGames/Scenes/Home.unity
     guid: ab6ddf6ebca151b4da3ef5ff8a52201c
-  - enabled: 0
+  - enabled: 1
     path: Assets/MainGames/Scenes/LudoGame.unity
     guid: 000fe16d7c9ac2d478bd5b3726cd3864
-  - enabled: 0
+  - enabled: 1
     path: Assets/MainGames/Scenes/SnakenLadder.unity
     guid: 2f84d4ce7b47c05429c025604e519dce
-  - enabled: 0
+  - enabled: 1
     path: Assets/MainGames/Scenes/TournamentMode.unity
     guid: e8a5adb1cc4dc2e47858b60220592c76
-  - enabled: 0
+  - enabled: 1
     path: Assets/MainGames/Scenes/SnakeTournamentMode.unity
     guid: f3a48243f90f37d4797ebc7beb781873
-  - enabled: 0
+  - enabled: 1
     path: Assets/Photon/PhotonVoice/Demos/DemoVoicePun/DemoVoicePun-Scene.unity
     guid: a3f3c3b3816924199acba595045624d2
-  - enabled: 1
+  - enabled: 0
     path: Assets/Vijendra/Scenes/Test.unity
     guid: 9b365d8dbdf531f41a6111892e728cad
   m_configObjects:

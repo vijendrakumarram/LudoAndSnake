@@ -188,7 +188,6 @@ MonoBehaviour:
   micButtonImage: {fileID: 1879744871}
   micOnSprite: {fileID: 21300000, guid: 464883c791528804496b8c8ef7126e52, type: 3}
   micOffSprite: {fileID: 21300000, guid: 89c869f76d8c0474a8da08e71510f0f2, type: 3}
-  connectingSprite: {fileID: 0}
 --- !u!4 &651471079
 Transform:
   m_ObjectHideFlags: 0

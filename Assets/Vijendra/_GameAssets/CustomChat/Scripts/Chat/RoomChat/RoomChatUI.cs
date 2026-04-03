@@ -121,7 +121,7 @@ namespace Edverse
                 go = Instantiate(otherMsgPrefab, msgContainer);
             }
 
-            go.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = msg;
+            go.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = msg;
             go.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = "@" + nameOfPl;
 
             IndicateChat();
@@ -130,7 +130,7 @@ namespace Edverse
 
         private void IndicateChat()
         {
-            msgIndicator.SetActive(true);
+           // msgIndicator.SetActive(true);
         }
 
         private void ScrollToBottom()

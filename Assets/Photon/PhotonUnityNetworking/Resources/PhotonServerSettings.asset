@@ -19,7 +19,7 @@ MonoBehaviour:
     AppIdVoice: a62a3d98-5d44-4e20-baa3-a17bad09c564
     AppVersion: 
     UseNameServer: 1
-    FixedRegion: eu
+    FixedRegion: asia
     Server: 
     Port: 0
     ProxyServer: 

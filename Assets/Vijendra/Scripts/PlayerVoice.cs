@@ -2,57 +2,56 @@
 using Photon.Pun;
 using Photon.Voice.PUN;
 using Photon.Voice.Unity;
+using System.Collections;
 
 public class PlayerVoice : MonoBehaviour
 {
     private Recorder recorder;
-    private bool initialized = false;
+    private PhotonView photonView;
 
     void Awake()
     {
-        VoiceManager.OnVoiceEnabled += ToggleMic;
-    }
+        photonView = GetComponent<PhotonView>();
 
-    void Update()
-    {
-        if (!initialized && GetComponent<PhotonView>().IsMine)
+        if (photonView.IsMine)
         {
-            PhotonVoiceView voiceView = GetComponent<PhotonVoiceView>();
-
-            if (voiceView != null && voiceView.RecorderInUse != null)
-            {
-                recorder = voiceView.RecorderInUse;
-
-                recorder.TransmitEnabled = false; // mic OFF default
-                recorder.RecordingEnabled = true; // 🔥 IMPORTANT
-
-                initialized = true;
-
-                Debug.Log("Mic Initialized OFF");
-            }
+            VoiceManager.OnVoiceEnabled += ToggleMic;
+            StartCoroutine(InitRecorder());
         }
     }
 
-    private void OnDestroy()
+    IEnumerator InitRecorder()
     {
-        VoiceManager.OnVoiceEnabled -= ToggleMic;
+        PhotonVoiceView voiceView = GetComponent<PhotonVoiceView>();
+
+        while (voiceView == null || voiceView.RecorderInUse == null)
+        {
+            yield return null;
+            voiceView = GetComponent<PhotonVoiceView>();
+        }
+
+        recorder = voiceView.RecorderInUse;
+
+        recorder.TransmitEnabled = false;
+        recorder.RecordingEnabled = false;
+
+        Debug.Log("Voice Ready (Local Player)");
     }
 
-    private void ToggleMic(bool enable)
+    void OnDestroy()
     {
+        if (photonView.IsMine)
+            VoiceManager.OnVoiceEnabled -= ToggleMic;
+    }
+
+    void ToggleMic(bool enable)
+    {
+        if (!photonView.IsMine) return;
         if (recorder == null) return;
 
-        if (enable)
-        {
-            recorder.RecordingEnabled = true;
-            recorder.TransmitEnabled = true;
-        }
-        else
-        {
-            recorder.TransmitEnabled = false;
-            recorder.RecordingEnabled = false;
-        }
+        recorder.RecordingEnabled = enable;
+        recorder.TransmitEnabled = enable;
 
-        Debug.Log("Mic state changed: " + enable);
+        Debug.Log("Mic: " + enable);
     }
 }

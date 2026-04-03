@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4961017986181629676}
   - component: {fileID: 5149585811961252183}
   m_Layer: 0
-  m_Name: Player
+  m_Name: PlayerVoice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
