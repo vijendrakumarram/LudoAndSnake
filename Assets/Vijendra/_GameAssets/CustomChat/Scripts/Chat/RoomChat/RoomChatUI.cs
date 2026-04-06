@@ -48,6 +48,8 @@ namespace Edverse
 
         private void Start()
         {
+            GameManager.Instance.playfabManager.LockMapping();
+
             // Clean unwanted tags
             inputField.onValueChanged.AddListener((text) =>
             {
@@ -123,27 +125,10 @@ namespace Edverse
             }
             else
             {
-                //int index = GameManager.Instance.playfabManager.actorToUIIndex[chatMsg.actorNumber];
-                //ChatMessagePopup chatMessagePopup = chatMessagePopups[index];
-                //chatMessagePopup.gameObject.SetActive(true);
-                //chatMessagePopup.SetText(chatMsg.message);   
-                
-
-                //🔹 With this(SAFE VERSION):
                 var mapping = GameManager.Instance.playfabManager.actorToUIIndex;
 
-                if (!mapping.ContainsKey(chatMsg.actorNumber))
+                if (mapping.TryGetValue(chatMsg.actorNumber, out int index))
                 {
-                    Debug.LogWarning("Actor mapping missing for: " + chatMsg.actorNumber);
-
-                    // 🔥 Rebuild mapping (IMPORTANT)
-                    GameManager.Instance.playfabManager.SetupPlayerMapping();
-                }
-
-                if (mapping.ContainsKey(chatMsg.actorNumber))
-                {
-                    int index = mapping[chatMsg.actorNumber];
-
                     if (index >= 0 && index < chatMessagePopups.Count)
                     {
                         ChatMessagePopup chatMessagePopup = chatMessagePopups[index];
@@ -154,6 +139,11 @@ namespace Edverse
                     {
                         Debug.LogError("Invalid UI index: " + index);
                     }
+                }
+                else
+                {
+                    //Important: do NOT rebuild mapping
+                    Debug.LogWarning("Actor not found (maybe left or not mapped): " + chatMsg.actorNumber);
                 }
             }
         }

@@ -47,7 +47,7 @@ public class ChatManager : MonoBehaviourPun
         // Safety check
         if (RoomChatUI.instance == null) return;
 
-        if (msg.senderName == PhotonNetwork.NickName)
+        if (msg.actorNumber == PhotonNetwork.LocalPlayer.ActorNumber)
         {
             RoomChatUI.instance.MakeMyMsg(msg);
         }

@@ -1358,9 +1358,14 @@ public class PlayFabManager : MonoBehaviourPunCallbacks
     }
 
     public Dictionary<int, int> actorToUIIndex = new Dictionary<int, int>();
+    bool isMappingLocked = false;
 
     public void SetupPlayerMapping()
     {
+        if (isMappingLocked) return; // don't update again
+
+        actorToUIIndex.Clear();
+
         Player[] players = PhotonNetwork.PlayerList;
         Array.Sort(players, (a, b) => a.ActorNumber.CompareTo(b.ActorNumber));
 
@@ -1381,16 +1386,18 @@ public class PlayFabManager : MonoBehaviourPunCallbacks
 
             int uiIndex = relativeIndex;
 
-            // 🎯 2 player special case
+            // 2 player diagonal
             if (players.Length == 2)
-            {
                 uiIndex = (relativeIndex == 0) ? 0 : 2;
-            }
 
             actorToUIIndex[players[i].ActorNumber] = uiIndex;
         }
     }
 
+    public void LockMapping()
+    {
+        isMappingLocked = true;
+    }
 
     private void getOpponentData(string playername, string id, int index)
     {
