@@ -82,6 +82,7 @@ public class GameGUIController : MonoBehaviourPunCallbacks
     public GameObject ChatWindow;
     public GameObject ChatButton;
     private bool SecondPlayerOnDiagonal = true;
+    public bool IsSecondPlayerOnDiagonal => SecondPlayerOnDiagonal;
 
     private List<string> PlayersIDs;
     public GameObject[] Players;
@@ -2383,6 +2384,5 @@ public class GameGUIController : MonoBehaviourPunCallbacks
                 Debug.Log("Chance incremented: " + req.downloadHandler.text);
             }
         }
-    }
-
+    }   
 }

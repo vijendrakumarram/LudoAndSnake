@@ -1,13 +1,12 @@
-﻿using UnityEditor;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Text.RegularExpressions;
 using System.Collections.Generic;
+using System;
 
 namespace Edverse
 {
-    [ExecuteInEditMode]
     public class RoomChatUI : MonoBehaviour
     {
         public static RoomChatUI instance = null;
@@ -27,7 +26,7 @@ namespace Edverse
         public ScrollRect chatScroll;
 
         public List<ChatMessagePopup> chatMessagePopups;
-
+        
         private void Awake()
         {
             // Singleton
@@ -101,13 +100,13 @@ namespace Edverse
         }
 
         // Other Message
-        public void MakeOtherMsg(string msg, string nameOfPl)
+        public void MakeOtherMsg(ChatMessage chatMsg)
         {
             if (msgContainer.gameObject.activeInHierarchy)
             {
                 GameObject go = null;
 
-                if (Regex.IsMatch(msg, "<sprite=.*?>"))
+                if (Regex.IsMatch(chatMsg.message, "<sprite=.*?>"))
                 {
                     go = Instantiate(otherEmojiMsgPrefab, msgContainer);
                 }
@@ -116,17 +115,46 @@ namespace Edverse
                     go = Instantiate(otherMsgPrefab, msgContainer);
                 }
 
-                go.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = msg;
-                go.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = "@" + nameOfPl;
+                go.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = chatMsg.message;
+                go.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = "@" + chatMsg.senderName;
 
                 IndicateChat();
                 ScrollToBottom();
             }
             else
             {
-                ChatMessagePopup chatMessagePopup = chatMessagePopups[2];
-                chatMessagePopup.gameObject.SetActive(true);
-                chatMessagePopup.SetText(msg);
+                //int index = GameManager.Instance.playfabManager.actorToUIIndex[chatMsg.actorNumber];
+                //ChatMessagePopup chatMessagePopup = chatMessagePopups[index];
+                //chatMessagePopup.gameObject.SetActive(true);
+                //chatMessagePopup.SetText(chatMsg.message);   
+                
+
+                //🔹 With this(SAFE VERSION):
+                var mapping = GameManager.Instance.playfabManager.actorToUIIndex;
+
+                if (!mapping.ContainsKey(chatMsg.actorNumber))
+                {
+                    Debug.LogWarning("Actor mapping missing for: " + chatMsg.actorNumber);
+
+                    // 🔥 Rebuild mapping (IMPORTANT)
+                    GameManager.Instance.playfabManager.SetupPlayerMapping();
+                }
+
+                if (mapping.ContainsKey(chatMsg.actorNumber))
+                {
+                    int index = mapping[chatMsg.actorNumber];
+
+                    if (index >= 0 && index < chatMessagePopups.Count)
+                    {
+                        ChatMessagePopup chatMessagePopup = chatMessagePopups[index];
+                        chatMessagePopup.gameObject.SetActive(true);
+                        chatMessagePopup.SetText(chatMsg.message);
+                    }
+                    else
+                    {
+                        Debug.LogError("Invalid UI index: " + index);
+                    }
+                }
             }
         }
 

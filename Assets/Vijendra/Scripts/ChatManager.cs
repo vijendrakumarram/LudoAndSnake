@@ -30,7 +30,8 @@ public class ChatManager : MonoBehaviourPun
 
         ChatMessage chatMsg = new ChatMessage(
             PhotonNetwork.NickName,
-            msg
+            msg,
+            PhotonNetwork.LocalPlayer.ActorNumber
         );
 
         string json = JsonUtility.ToJson(chatMsg);
@@ -52,7 +53,7 @@ public class ChatManager : MonoBehaviourPun
         }
         else
         {
-            RoomChatUI.instance.MakeOtherMsg(msg.message, msg.senderName);
+            RoomChatUI.instance.MakeOtherMsg(msg);
         }
     }
 }
@@ -63,11 +64,13 @@ public class ChatMessage
     public string senderName;
     public string message;
     public string time;
+    public int actorNumber;
 
-    public ChatMessage(string sender, string msg)
+    public ChatMessage(string sender, string msg, int actorNumber)
     {
         senderName = sender;
         message = msg;
         time = System.DateTime.Now.ToString("HH:mm");
+        this.actorNumber = actorNumber;
     }
 }
