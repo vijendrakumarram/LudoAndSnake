@@ -1216,8 +1216,6 @@ public class PlayFabManager : MonoBehaviourPunCallbacks
                 }
             }
         }
-
-        //SetupPlayerMapping();
     }
 
     int mytupe;
