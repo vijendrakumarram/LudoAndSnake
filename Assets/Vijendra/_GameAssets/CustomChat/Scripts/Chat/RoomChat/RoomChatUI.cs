@@ -124,7 +124,7 @@ namespace Edverse
             }
             else
             {
-                ChatMessagePopup chatMessagePopup = chatMessagePopups[1];
+                ChatMessagePopup chatMessagePopup = chatMessagePopups[2];
                 chatMessagePopup.gameObject.SetActive(true);
                 chatMessagePopup.SetText(msg);
             }
