@@ -46,6 +46,7 @@ public enum EnumPhoton
     FinishedGame = 178,
     AddBot = 180,
     DiceRoll = 181,
+    MicToggle = 182,
 }
 
 public enum EnumGame

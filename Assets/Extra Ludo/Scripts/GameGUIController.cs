@@ -89,8 +89,10 @@ public class GameGUIController : MonoBehaviourPunCallbacks
     public GameObject[] PlayersChatBubbles;
     public GameObject[] PlayersChatBubblesText;
     public GameObject[] PlayersChatBubblesImage;
+    public GameObject[] PlayersChatMessagePopup;
     private GameObject[] ActivePlayers;
     public GameObject[] PlayersAvatarsButton;
+    public GameObject[] PlayersMic;
 
     private List<Sprite> avatars;
     private List<string> names;
@@ -1804,26 +1806,36 @@ public class GameGUIController : MonoBehaviourPunCallbacks
                 }
             }
         }
+        //else if (eventCode == (byte)EnumPhoton.SendChatMessage)
+        //{
+        //    string[] message = ((string)content).Split(';');
+        //    string str = message[1];
+        //    string[] name = str.Split('|');
+
+        //    Debug.Log("======playerObjects======" + playerObjects.Count + "===========" + name[0] + "==========" + name[1]);
+
+        //    for (int i = 0; i < playerObjects.Count; i++)
+        //    {
+        //        if (playerObjects[i].id.Equals(name[1]))
+        //        {
+        //            Debug.Log("check ==" + playerObjects[i].ChatbubbleImage.gameObject.name);
+        //            playerObjects[i].ChatBubbleText.SetActive(true);
+        //            playerObjects[i].ChatbubbleImage.SetActive(false);
+        //            playerObjects[i].ChatBubbleText.GetComponent<Text>().text = message[0];
+        //            playerObjects[i].ChatBubble.GetComponent<Animator>().Play("MessageBubbleAnimation");
+        //        }
+        //    }
+        //}
         else if (eventCode == (byte)EnumPhoton.SendChatMessage)
         {
-            string[] message = ((string)content).Split(';');
-            string str = message[1];
-            string[] name = str.Split('|');
+            object[] data = (object[])content;
 
-            Debug.Log("======playerObjects======" + playerObjects.Count + "===========" + name[0] + "==========" + name[1]);
+            int index = (int)data[0];
+            string msg = (string)data[1];
 
-            for (int i = 0; i < playerObjects.Count; i++)
-            {
-                if (playerObjects[i].id.Equals(name[1]))
-                {
-                    Debug.Log("check ==" + playerObjects[i].ChatbubbleImage.gameObject.name);
-                    playerObjects[i].ChatBubbleText.SetActive(true);
-                    playerObjects[i].ChatbubbleImage.SetActive(false);
-                    playerObjects[i].ChatBubbleText.GetComponent<Text>().text = message[0];
-                    playerObjects[i].ChatBubble.GetComponent<Animator>().Play("MessageBubbleAnimation");
-                }
-            }
+            ShowChatPopup(index, msg);
         }
+
         else if (eventCode == (byte)EnumPhoton.SendChatEmojiMessage)
         {
             string[] message = ((string)content).Split(';');
@@ -1865,6 +1877,16 @@ public class GameGUIController : MonoBehaviourPunCallbacks
             string message = (string)content;
             SetFinishGame(message, false);
         }
+        else if (eventCode == (byte)EnumPhoton.MicToggle)
+        {
+            object[] data = (object[])content;
+
+            int index = (int)data[0];
+            bool isMicOn = (bool)data[1];
+
+            HandleMicUI(index, isMicOn);
+        }
+
         if (GameManager.Instance.classicMode)
         {
             CheckPlayersIfShouldFinishGame(true);
@@ -2383,5 +2405,152 @@ public class GameGUIController : MonoBehaviourPunCallbacks
                 Debug.Log("Chance incremented: " + req.downloadHandler.text);
             }
         }
-    }   
+    }
+
+    bool isMuted = false;
+
+    #region Voice
+
+    public void OnMicButtonClick()
+    {
+        bool isMicOn = !isMuted;
+
+        isMuted = !isMuted;
+
+        SendMicStatus(isMicOn);
+    }
+
+    private void SendMicStatus(bool isMicOn)
+    {
+        int indexToSend = GetMyMappedIndex();
+
+        object[] data = new object[]
+        {
+        indexToSend,
+        isMicOn
+        };
+
+        RaiseEventOptions options = new RaiseEventOptions
+        {
+            Receivers = ReceiverGroup.All
+        };
+
+        SendOptions sendOptions = new SendOptions { Reliability = true };
+
+        PhotonNetwork.RaiseEvent((byte)EnumPhoton.MicToggle, data, options, sendOptions);
+    }
+
+    private void HandleMicUI(int index, bool isMicOn)
+    {
+        int mappedIndex = GetUIIndex(index);
+
+        int myUIIndex = GetMyMappedIndex();
+
+        // Don't update my own mic UI
+        if (mappedIndex == myUIIndex)
+            return;
+
+        if (mappedIndex >= 0 && mappedIndex < PlayersMic.Length)
+        {
+            PlayerMicUI micUI = PlayersMic[mappedIndex].GetComponent<PlayerMicUI>();
+
+            if (micUI != null)
+            {
+                micUI.SetMic(isMicOn);
+            }
+        }
+    }
+
+    #endregion
+
+    #region Chat
+
+    public void SendChatMessage(string message)
+    {
+        int myUIIndex = GetMyMappedIndex(); // same function you used in mic
+
+        object[] data = new object[]
+        {
+            myUIIndex,
+            message
+        };
+
+        RaiseEventOptions options = new RaiseEventOptions
+        {
+            Receivers = ReceiverGroup.All
+        };
+
+        SendOptions sendOptions = new SendOptions { Reliability = true };
+
+        PhotonNetwork.RaiseEvent((byte)EnumPhoton.SendChatMessage, data, options, sendOptions);
+    }
+
+    //PlayersChatMessagePopup
+
+    private void ShowChatPopup(int index, string msg)
+    {
+        int mappedIndex = GetUIIndex(index); // same diagonal logic
+
+        int myIndex = GetMyMappedIndex();
+
+        // ❌ Don't show my own popup
+        if (mappedIndex == myIndex)
+            return;
+
+        if (mappedIndex >= 0 && mappedIndex < PlayersChatBubbles.Length)
+        {
+            GameObject bubble = PlayersChatMessagePopup[mappedIndex];
+            GameObject textObj = PlayersChatMessagePopup[mappedIndex];
+
+            bubble.SetActive(true);
+            textObj.SetActive(true);
+            textObj.GetComponent<Text>().text = msg;
+        }
+    }
+
+
+    #endregion
+
+    private int GetMyMappedIndex()
+    {
+        // 2 Player case (Diagonal: 0 & 3)
+        if (ActivePlayersInRoom == 2)
+        {
+            if (SecondPlayerOnDiagonal)
+            {
+                // My index mapping
+                if (myIndex == 0) return 0;
+                else return 3;
+            }
+            else
+            {
+                // Normal 0 & 1
+                return myIndex;
+            }
+        }
+
+        // 4 Player case
+        return myIndex;
+    }
+
+    private int GetUIIndex(int receivedIndex)
+    {
+        // 2 Player diagonal case
+        if (ActivePlayersInRoom == 2)
+        {
+            if (SecondPlayerOnDiagonal)
+            {
+                // Only 0 and 3 visible
+                if (receivedIndex == 0) return 0;
+                if (receivedIndex == 3) return 3;
+            }
+            else
+            {
+                return receivedIndex;
+            }
+        }
+
+        // 4 Player
+        return receivedIndex;
+    }
 }
