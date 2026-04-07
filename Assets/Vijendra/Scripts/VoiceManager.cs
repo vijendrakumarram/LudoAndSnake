@@ -5,8 +5,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Android;
-using ExitGames.Client.Photon;
-using Photon.Realtime;
 
 public class VoiceManager : MonoBehaviour
 {
@@ -113,25 +111,6 @@ public class VoiceManager : MonoBehaviour
         isMicOn = !isMicOn;
         OnVoiceEnabled?.Invoke(isMicOn);
         UpdateUI();
-
-        // 🔥 Raise Event to others
-        object[] content = new object[]
-        {
-            PhotonNetwork.LocalPlayer.ActorNumber,
-            isMicOn
-        };
-
-        RaiseEventOptions options = new RaiseEventOptions
-        {
-            Receivers = ReceiverGroup.Others
-        };
-
-        SendOptions sendOptions = new SendOptions { Reliability = true };
-
-        PhotonNetwork.RaiseEvent((byte)EnumPhoton.MicToggle, content, options, sendOptions);
-
-        //PhotonNetwork.RaiseEvent((byte)EnumPhoton.MicToggle, eventData, eventOptions, sendOptions);
-
     }
 
     void OnVoiceStateChanged(Photon.Realtime.ClientState from, Photon.Realtime.ClientState to)

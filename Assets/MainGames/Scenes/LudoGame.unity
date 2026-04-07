@@ -394,7 +394,6 @@ GameObject:
   - component: {fileID: 17759394}
   - component: {fileID: 17759393}
   - component: {fileID: 17759396}
-  - component: {fileID: 17759395}
   m_Layer: 5
   m_Name: Image (15)
   m_TagString: Untagged
@@ -460,19 +459,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 17759391}
   m_CullTransparentMesh: 1
---- !u!114 &17759395
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 17759391}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Like and let's keep playing!
 --- !u!114 &17759396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -516,7 +502,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 17759393}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Like and let's keep playing!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &18760251
 GameObject:
   m_ObjectHideFlags: 0
@@ -1340,6 +1338,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 54391527}
   m_CullTransparentMesh: 0
+--- !u!21 &56179438
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/RoundedCorners/RoundedCorners
+  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _WidthHeightRadius: {r: 250, g: 43.2, b: 30, a: 0}
+  m_BuildTextureStacks: []
 --- !u!1 &65667226
 GameObject:
   m_ObjectHideFlags: 0
@@ -2800,7 +2837,6 @@ GameObject:
   - component: {fileID: 110349332}
   - component: {fileID: 110349331}
   - component: {fileID: 110349334}
-  - component: {fileID: 110349333}
   m_Layer: 5
   m_Name: Image (6)
   m_TagString: Untagged
@@ -2866,19 +2902,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 110349329}
   m_CullTransparentMesh: 1
---- !u!114 &110349333
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 110349329}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: I will win!
 --- !u!114 &110349334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2922,7 +2945,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 110349331}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: I will win!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!224 &113779401
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2954,7 +2989,6 @@ GameObject:
   - component: {fileID: 114900139}
   - component: {fileID: 114900138}
   - component: {fileID: 114900141}
-  - component: {fileID: 114900140}
   m_Layer: 5
   m_Name: Image (12)
   m_TagString: Untagged
@@ -3020,19 +3054,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 114900136}
   m_CullTransparentMesh: 1
---- !u!114 &114900140
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 114900136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Please turn on mic.
 --- !u!114 &114900141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3076,7 +3097,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 114900138}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Please turn on mic.
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &116808108
 GameObject:
   m_ObjectHideFlags: 0
@@ -4476,7 +4509,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 1258591561}
+  m_Material: {fileID: 294836862}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -4826,7 +4859,6 @@ GameObject:
   - component: {fileID: 209933699}
   - component: {fileID: 209933698}
   - component: {fileID: 209933701}
-  - component: {fileID: 209933700}
   m_Layer: 5
   m_Name: Image (5)
   m_TagString: Untagged
@@ -4892,19 +4924,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 209933696}
   m_CullTransparentMesh: 1
---- !u!114 &209933700
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 209933696}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Please don't kill!
 --- !u!114 &209933701
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4948,7 +4967,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 209933698}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Please don't kill!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &216134794 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1368098852414746, guid: d8e91060be35244d295488de1cea9af7,
@@ -5588,67 +5619,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 232750441}
   m_CullTransparentMesh: 0
---- !u!1 &233541037
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 233541038}
-  - component: {fileID: 233541039}
-  m_Layer: 0
-  m_Name: RoomChatUI
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &233541038
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 233541037}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1264966100}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &233541039
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 233541037}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af66ec412e1467e44990cfa884ca86f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  msgContainer: {fileID: 8566133247731159398}
-  myMsgPrefab: {fileID: 3945900011759502506, guid: ddebf6be0ed6c38448626b9bfb77f02d,
-    type: 3}
-  myEmojiMsgPrefab: {fileID: 3945900011759502506, guid: ee4c321f73ade11468b54406dfdbf7bf,
-    type: 3}
-  otherMsgPrefab: {fileID: 2901003683740087493, guid: a43b2dba4a6b3c64c903d22ac1d4c07e,
-    type: 3}
-  otherEmojiMsgPrefab: {fileID: 2901003683740087493, guid: eb8f55b6254373b4f9180eb63bfe3a57,
-    type: 3}
-  SendMsgButton: {fileID: 8566133247731159397}
-  inputField: {fileID: 8566133247731159396}
-  chatScroll: {fileID: 8566133247731159395}
-  chatMessagePopups:
-  - {fileID: 612321438}
-  - {fileID: 1709775019}
-  - {fileID: 261865614}
-  - {fileID: 310502951}
 --- !u!1 &235069696
 GameObject:
   m_ObjectHideFlags: 0
@@ -8250,6 +8220,45 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!21 &294836862
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/RoundedCorners/RoundedCorners
+  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _WidthHeightRadius: {r: 90, g: 25, b: 20, a: 0}
+  m_BuildTextureStacks: []
 --- !u!1 &301267584
 GameObject:
   m_ObjectHideFlags: 0
@@ -8582,7 +8591,6 @@ GameObject:
   - component: {fileID: 306175561}
   - component: {fileID: 306175560}
   - component: {fileID: 306175559}
-  - component: {fileID: 306175562}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (12)
   m_TagString: Untagged
@@ -8653,16 +8661,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=12></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &306175560
@@ -8703,19 +8711,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 306175556}
   m_CullTransparentMesh: 1
---- !u!114 &306175562
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 306175556}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=12></size>
 --- !u!1 &306519547
 GameObject:
   m_ObjectHideFlags: 0
@@ -12618,7 +12613,6 @@ GameObject:
   - component: {fileID: 401716355}
   - component: {fileID: 401716354}
   - component: {fileID: 401716357}
-  - component: {fileID: 401716356}
   m_Layer: 5
   m_Name: Image (11)
   m_TagString: Untagged
@@ -12684,19 +12678,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 401716352}
   m_CullTransparentMesh: 1
---- !u!114 &401716356
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 401716352}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Please add me as buddy.
 --- !u!114 &401716357
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12740,7 +12721,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 401716354}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Please add me as buddy.
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &405429497
 GameObject:
   m_ObjectHideFlags: 0
@@ -13243,7 +13236,6 @@ GameObject:
   - component: {fileID: 427156816}
   - component: {fileID: 427156815}
   - component: {fileID: 427156818}
-  - component: {fileID: 427156817}
   m_Layer: 5
   m_Name: Image (4)
   m_TagString: Untagged
@@ -13309,19 +13301,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 427156813}
   m_CullTransparentMesh: 1
---- !u!114 &427156817
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 427156813}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Thank you!
 --- !u!114 &427156818
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13365,7 +13344,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 427156815}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Thank you!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &428743303
 GameObject:
   m_ObjectHideFlags: 0
@@ -13877,7 +13868,6 @@ GameObject:
   - component: {fileID: 443760691}
   - component: {fileID: 443760690}
   - component: {fileID: 443760693}
-  - component: {fileID: 443760692}
   m_Layer: 5
   m_Name: Image (8)
   m_TagString: Untagged
@@ -13943,19 +13933,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 443760688}
   m_CullTransparentMesh: 1
---- !u!114 &443760692
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 443760688}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: OMG!
 --- !u!114 &443760693
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13999,7 +13976,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 443760690}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: OMG!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &448787782
 GameObject:
   m_ObjectHideFlags: 0
@@ -14983,7 +14972,6 @@ GameObject:
   - component: {fileID: 471936553}
   - component: {fileID: 471936552}
   - component: {fileID: 471936555}
-  - component: {fileID: 471936554}
   m_Layer: 5
   m_Name: Image (14)
   m_TagString: Untagged
@@ -15049,19 +15037,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 471936550}
   m_CullTransparentMesh: 1
---- !u!114 &471936554
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 471936550}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: I'm the king!
 --- !u!114 &471936555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15105,7 +15080,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 471936552}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: I'm the king!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &473161911
 GameObject:
   m_ObjectHideFlags: 0
@@ -17712,7 +17699,6 @@ GameObject:
   - component: {fileID: 541625398}
   - component: {fileID: 541625397}
   - component: {fileID: 541625396}
-  - component: {fileID: 541625399}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (16)
   m_TagString: Untagged
@@ -17783,16 +17769,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=16></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &541625397
@@ -17833,19 +17819,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 541625393}
   m_CullTransparentMesh: 1
---- !u!114 &541625399
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 541625393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=16></size>
 --- !u!1 &543912525 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1368098852414746, guid: d8e91060be35244d295488de1cea9af7,
@@ -18646,7 +18619,6 @@ GameObject:
   - component: {fileID: 595264207}
   - component: {fileID: 595264206}
   - component: {fileID: 595264205}
-  - component: {fileID: 595264208}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (3)
   m_TagString: Untagged
@@ -18717,16 +18689,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=3></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &595264206
@@ -18767,19 +18739,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 595264202}
   m_CullTransparentMesh: 1
---- !u!114 &595264208
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 595264202}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=3></size>
 --- !u!1 &595550138
 GameObject:
   m_ObjectHideFlags: 0
@@ -19768,7 +19727,6 @@ GameObject:
   - component: {fileID: 623061812}
   - component: {fileID: 623061811}
   - component: {fileID: 623061810}
-  - component: {fileID: 623061813}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (14)
   m_TagString: Untagged
@@ -19839,16 +19797,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=14></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &623061811
@@ -19889,19 +19847,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 623061807}
   m_CullTransparentMesh: 1
---- !u!114 &623061813
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 623061807}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=14></size>
 --- !u!1 &624239623
 GameObject:
   m_ObjectHideFlags: 0
@@ -20355,7 +20300,6 @@ GameObject:
   - component: {fileID: 633386018}
   - component: {fileID: 633386017}
   - component: {fileID: 633386020}
-  - component: {fileID: 633386019}
   m_Layer: 5
   m_Name: Image (1)
   m_TagString: Untagged
@@ -20421,19 +20365,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 633386015}
   m_CullTransparentMesh: 1
---- !u!114 &633386019
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 633386015}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Hurry up!
 --- !u!114 &633386020
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20477,7 +20408,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 633386017}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Hurry up!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &635512223
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21740,7 +21683,6 @@ GameObject:
   - component: {fileID: 663971479}
   - component: {fileID: 663971478}
   - component: {fileID: 663971481}
-  - component: {fileID: 663971480}
   m_Layer: 5
   m_Name: Image (13)
   m_TagString: Untagged
@@ -21806,19 +21748,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 663971476}
   m_CullTransparentMesh: 1
---- !u!114 &663971480
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 663971476}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Nice pic!
 --- !u!114 &663971481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21862,46 +21791,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 663971478}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
---- !u!21 &671573034
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UI/RoundedCorners/RoundedCorners
-  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _ColorMask: 15
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
-    - _UseUIAlphaClip: 0
-    m_Colors:
-    - _WidthHeightRadius: {r: 250, g: 43.2, b: 30, a: 0}
-  m_BuildTextureStacks: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Nice pic!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &672577169
 GameObject:
   m_ObjectHideFlags: 0
@@ -22203,7 +22105,6 @@ GameObject:
   - component: {fileID: 677976405}
   - component: {fileID: 677976404}
   - component: {fileID: 677976407}
-  - component: {fileID: 677976406}
   m_Layer: 5
   m_Name: Image (10)
   m_TagString: Untagged
@@ -22269,19 +22170,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 677976402}
   m_CullTransparentMesh: 1
---- !u!114 &677976406
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 677976402}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Well done!
 --- !u!114 &677976407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22325,7 +22213,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 677976404}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Well done!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &681457796
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23566,7 +23466,6 @@ GameObject:
   - component: {fileID: 710139291}
   - component: {fileID: 710139290}
   - component: {fileID: 710139293}
-  - component: {fileID: 710139292}
   m_Layer: 5
   m_Name: Image (18)
   m_TagString: Untagged
@@ -23632,19 +23531,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 710139288}
   m_CullTransparentMesh: 1
---- !u!114 &710139292
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 710139288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Hello
 --- !u!114 &710139293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23688,7 +23574,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 710139290}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Hello
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &721020043
 GameObject:
   m_ObjectHideFlags: 0
@@ -26904,7 +26802,6 @@ GameObject:
   - component: {fileID: 805563332}
   - component: {fileID: 805563331}
   - component: {fileID: 805563334}
-  - component: {fileID: 805563333}
   m_Layer: 5
   m_Name: Image (19)
   m_TagString: Untagged
@@ -26970,19 +26867,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 805563329}
   m_CullTransparentMesh: 1
---- !u!114 &805563333
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 805563329}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Hurry up!
 --- !u!114 &805563334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27026,7 +26910,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 805563331}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Hurry up!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &811993969
 GameObject:
   m_ObjectHideFlags: 0
@@ -32511,7 +32407,6 @@ GameObject:
   - component: {fileID: 993461071}
   - component: {fileID: 993461070}
   - component: {fileID: 993461069}
-  - component: {fileID: 993461072}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (9)
   m_TagString: Untagged
@@ -32582,16 +32477,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=9></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &993461070
@@ -32632,19 +32527,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 993461066}
   m_CullTransparentMesh: 1
---- !u!114 &993461072
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 993461066}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=9></size>
 --- !u!1 &993656760
 GameObject:
   m_ObjectHideFlags: 0
@@ -32657,7 +32539,6 @@ GameObject:
   - component: {fileID: 993656765}
   - component: {fileID: 993656764}
   - component: {fileID: 993656763}
-  - component: {fileID: 993656766}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (15)
   m_TagString: Untagged
@@ -32728,16 +32609,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=15></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &993656764
@@ -32778,19 +32659,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 993656760}
   m_CullTransparentMesh: 1
---- !u!114 &993656766
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 993656760}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=15></size>
 --- !u!1 &996309234
 GameObject:
   m_ObjectHideFlags: 0
@@ -33689,7 +33557,6 @@ GameObject:
   - component: {fileID: 1036815893}
   - component: {fileID: 1036815892}
   - component: {fileID: 1036815895}
-  - component: {fileID: 1036815894}
   m_Layer: 5
   m_Name: Image (3)
   m_TagString: Untagged
@@ -33755,19 +33622,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1036815890}
   m_CullTransparentMesh: 1
---- !u!114 &1036815894
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1036815890}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Nice!
 --- !u!114 &1036815895
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33811,7 +33665,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1036815892}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Nice!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1040318656 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1806491057135526, guid: a1983b0364f834acbbf42c7d78d561c5,
@@ -34242,7 +34108,6 @@ GameObject:
   - component: {fileID: 1058165251}
   - component: {fileID: 1058165250}
   - component: {fileID: 1058165249}
-  - component: {fileID: 1058165252}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (4)
   m_TagString: Untagged
@@ -34313,16 +34178,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=4></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1058165250
@@ -34363,19 +34228,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1058165246}
   m_CullTransparentMesh: 1
---- !u!114 &1058165252
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1058165246}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=4></size>
 --- !u!1 &1063537316
 GameObject:
   m_ObjectHideFlags: 0
@@ -38437,7 +38289,6 @@ GameObject:
   - component: {fileID: 1220188668}
   - component: {fileID: 1220188667}
   - component: {fileID: 1220188666}
-  - component: {fileID: 1220188669}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (7)
   m_TagString: Untagged
@@ -38508,16 +38359,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=7></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1220188667
@@ -38558,19 +38409,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1220188663}
   m_CullTransparentMesh: 1
---- !u!114 &1220188669
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1220188663}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=7></size>
 --- !u!1 &1224388756
 GameObject:
   m_ObjectHideFlags: 0
@@ -39485,45 +39323,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1257044454}
   m_CullTransparentMesh: 0
---- !u!21 &1258591561
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UI/RoundedCorners/RoundedCorners
-  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _ColorMask: 15
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
-    - _UseUIAlphaClip: 0
-    m_Colors:
-    - _WidthHeightRadius: {r: 90, g: 25, b: 20, a: 0}
-  m_BuildTextureStacks: []
 --- !u!1 &1264966099
 GameObject:
   m_ObjectHideFlags: 0
@@ -39553,8 +39352,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1579652213}
-  - {fileID: 233541038}
   - {fileID: 135387913}
   - {fileID: 494042122}
   - {fileID: 782880388}
@@ -40294,45 +40091,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1320160266}
   m_CullTransparentMesh: 1
---- !u!21 &1321260814
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UI/RoundedCorners/RoundedCorners
-  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _ColorMask: 15
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
-    - _UseUIAlphaClip: 0
-    m_Colors:
-    - _WidthHeightRadius: {r: 30, g: 30, b: 30, a: 0}
-  m_BuildTextureStacks: []
 --- !u!1001 &1323382138
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40959,7 +40717,6 @@ GameObject:
   - component: {fileID: 1328820422}
   - component: {fileID: 1328820421}
   - component: {fileID: 1328820424}
-  - component: {fileID: 1328820423}
   m_Layer: 5
   m_Name: Image (9)
   m_TagString: Untagged
@@ -41025,19 +40782,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1328820419}
   m_CullTransparentMesh: 1
---- !u!114 &1328820423
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1328820419}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Bye.
 --- !u!114 &1328820424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41081,7 +40825,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1328820421}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Bye.
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &1333095876
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43048,7 +42804,6 @@ GameObject:
   - component: {fileID: 1388709373}
   - component: {fileID: 1388709372}
   - component: {fileID: 1388709375}
-  - component: {fileID: 1388709374}
   m_Layer: 5
   m_Name: Image (17)
   m_TagString: Untagged
@@ -43114,19 +42869,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1388709370}
   m_CullTransparentMesh: 1
---- !u!114 &1388709374
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1388709370}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Add me, and let's play next time!
 --- !u!114 &1388709375
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43170,7 +42912,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1388709372}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Add me, and let's play next time!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1390477413
 GameObject:
   m_ObjectHideFlags: 0
@@ -43258,7 +43012,6 @@ GameObject:
   - component: {fileID: 1393512476}
   - component: {fileID: 1393512475}
   - component: {fileID: 1393512474}
-  - component: {fileID: 1393512477}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (1)
   m_TagString: Untagged
@@ -43329,16 +43082,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=1></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1393512475
@@ -43379,19 +43132,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1393512471}
   m_CullTransparentMesh: 1
---- !u!114 &1393512477
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1393512471}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=1></size>
 --- !u!1 &1396097497
 GameObject:
   m_ObjectHideFlags: 0
@@ -45856,7 +45596,6 @@ GameObject:
   - component: {fileID: 1461073819}
   - component: {fileID: 1461073818}
   - component: {fileID: 1461073817}
-  - component: {fileID: 1461073820}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (8)
   m_TagString: Untagged
@@ -45927,16 +45666,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=8></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1461073818
@@ -45977,19 +45716,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1461073814}
   m_CullTransparentMesh: 1
---- !u!114 &1461073820
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1461073814}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=8></size>
 --- !u!1 &1466232825
 GameObject:
   m_ObjectHideFlags: 0
@@ -47013,7 +46739,6 @@ GameObject:
   - component: {fileID: 1507751897}
   - component: {fileID: 1507751896}
   - component: {fileID: 1507751895}
-  - component: {fileID: 1507751898}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (5)
   m_TagString: Untagged
@@ -47084,16 +46809,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=5></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1507751896
@@ -47134,19 +46859,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1507751892}
   m_CullTransparentMesh: 1
---- !u!114 &1507751898
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1507751892}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=5></size>
 --- !u!1001 &1514746774
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47382,7 +47094,6 @@ GameObject:
   - component: {fileID: 1517294216}
   - component: {fileID: 1517294215}
   - component: {fileID: 1517294214}
-  - component: {fileID: 1517294217}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (6)
   m_TagString: Untagged
@@ -47453,16 +47164,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=6></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1517294215
@@ -47503,19 +47214,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1517294211}
   m_CullTransparentMesh: 1
---- !u!114 &1517294217
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1517294211}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=6></size>
 --- !u!1 &1523122729
 GameObject:
   m_ObjectHideFlags: 0
@@ -47528,7 +47226,6 @@ GameObject:
   - component: {fileID: 1523122734}
   - component: {fileID: 1523122733}
   - component: {fileID: 1523122732}
-  - component: {fileID: 1523122735}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (10)
   m_TagString: Untagged
@@ -47599,16 +47296,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=10></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1523122733
@@ -47649,19 +47346,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1523122729}
   m_CullTransparentMesh: 1
---- !u!114 &1523122735
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1523122729}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=10></size>
 --- !u!1001 &1524966816
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49529,7 +49213,6 @@ GameObject:
   - component: {fileID: 1569290148}
   - component: {fileID: 1569290147}
   - component: {fileID: 1569290150}
-  - component: {fileID: 1569290149}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -49595,19 +49278,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1569290145}
   m_CullTransparentMesh: 1
---- !u!114 &1569290149
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1569290145}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Hello
 --- !u!114 &1569290150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49651,7 +49321,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1569290147}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Hello
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1575709122
 GameObject:
   m_ObjectHideFlags: 0
@@ -49823,73 +49505,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1578778558}
   m_CullTransparentMesh: 0
---- !u!1 &1579652212
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1579652213}
-  - component: {fileID: 1579652215}
-  - component: {fileID: 1579652214}
-  m_Layer: 0
-  m_Name: ChatManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1579652213
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1579652212}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1264966100}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1579652214
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1579652212}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ObservedComponentsFoldoutOpen: 1
-  Group: 0
-  prefixField: -1
-  Synchronization: 3
-  OwnershipTransfer: 0
-  observableSearch: 2
-  ObservedComponents: []
-  sceneViewId: 6
-  InstantiationId: 0
-  isRuntimeInstantiated: 0
---- !u!114 &1579652215
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1579652212}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44d01b5a903a59c46b903a4fb6d195ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1584460286
 GameObject:
   m_ObjectHideFlags: 0
@@ -50433,7 +50048,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 671573034}
+  m_Material: {fileID: 56179438}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -50976,6 +50591,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 691189765}
+  PlayersChatMessagePopup: []
   PlayersAvatarsButton:
   - {fileID: 65667226}
   - {fileID: 893127847}
@@ -50993,6 +50609,23 @@ MonoBehaviour:
   requiredToStart: 0
   f: {fileID: 12800000, guid: 0ab332474be899847959bb3f3fc4f131, type: 3}
   currentRoomID: 
+  msgContainer: {fileID: 8566133247731159398}
+  myMsgPrefab: {fileID: 3945900011759502506, guid: ddebf6be0ed6c38448626b9bfb77f02d,
+    type: 3}
+  myEmojiMsgPrefab: {fileID: 3945900011759502506, guid: ee4c321f73ade11468b54406dfdbf7bf,
+    type: 3}
+  otherMsgPrefab: {fileID: 2901003683740087493, guid: a43b2dba4a6b3c64c903d22ac1d4c07e,
+    type: 3}
+  otherEmojiMsgPrefab: {fileID: 2901003683740087493, guid: eb8f55b6254373b4f9180eb63bfe3a57,
+    type: 3}
+  sendMsgButton: {fileID: 8566133247731159397}
+  inputField: {fileID: 8566133247731159396}
+  chatScroll: {fileID: 8566133247731159395}
+  chatMessagePopups:
+  - {fileID: 612321438}
+  - {fileID: 1709775019}
+  - {fileID: 261865614}
+  - {fileID: 310502951}
   WonApicalled: 0
 --- !u!4 &1623801275
 Transform:
@@ -54642,7 +54275,6 @@ GameObject:
   - component: {fileID: 1720657801}
   - component: {fileID: 1720657800}
   - component: {fileID: 1720657799}
-  - component: {fileID: 1720657802}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (11)
   m_TagString: Untagged
@@ -54713,16 +54345,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=11></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1720657800
@@ -54763,19 +54395,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1720657796}
   m_CullTransparentMesh: 1
---- !u!114 &1720657802
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1720657796}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=11></size>
 --- !u!1001 &1730029604
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55417,7 +55036,6 @@ GameObject:
   - component: {fileID: 1746815601}
   - component: {fileID: 1746815600}
   - component: {fileID: 1746815603}
-  - component: {fileID: 1746815602}
   m_Layer: 5
   m_Name: Image (16)
   m_TagString: Untagged
@@ -55483,19 +55101,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1746815598}
   m_CullTransparentMesh: 1
---- !u!114 &1746815602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1746815598}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Drop a like, plz!
 --- !u!114 &1746815603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55539,7 +55144,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1746815600}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Drop a like, plz!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1748668258
 GameObject:
   m_ObjectHideFlags: 0
@@ -56183,7 +55800,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 1321260814}
+  m_Material: {fileID: 1969877207}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -63014,6 +62631,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1962608530}
   m_CullTransparentMesh: 1
+--- !u!21 &1969877207
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/RoundedCorners/RoundedCorners
+  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _WidthHeightRadius: {r: 30, g: 30, b: 30, a: 0}
+  m_BuildTextureStacks: []
 --- !u!1 &1970574623
 GameObject:
   m_ObjectHideFlags: 0
@@ -63446,7 +63102,6 @@ GameObject:
   - component: {fileID: 1995632052}
   - component: {fileID: 1995632051}
   - component: {fileID: 1995632050}
-  - component: {fileID: 1995632053}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (13)
   m_TagString: Untagged
@@ -63517,16 +63172,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=13></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1995632051
@@ -63567,19 +63222,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1995632047}
   m_CullTransparentMesh: 1
---- !u!114 &1995632053
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1995632047}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=13></size>
 --- !u!1 &1997196356 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1368098852414746, guid: d8e91060be35244d295488de1cea9af7,
@@ -64783,7 +64425,6 @@ GameObject:
   - component: {fileID: 2019149599}
   - component: {fileID: 2019149598}
   - component: {fileID: 2019149601}
-  - component: {fileID: 2019149600}
   m_Layer: 5
   m_Name: Image (2)
   m_TagString: Untagged
@@ -64849,19 +64490,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2019149596}
   m_CullTransparentMesh: 1
---- !u!114 &2019149600
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2019149596}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Hahaha!
 --- !u!114 &2019149601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64905,7 +64533,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2019149598}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Hahaha!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &2019230212
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -66244,7 +65884,6 @@ GameObject:
   - component: {fileID: 2043013169}
   - component: {fileID: 2043013168}
   - component: {fileID: 2043013167}
-  - component: {fileID: 2043013170}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (2)
   m_TagString: Untagged
@@ -66315,16 +65954,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=2></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &2043013168
@@ -66365,19 +66004,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2043013164}
   m_CullTransparentMesh: 1
---- !u!114 &2043013170
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2043013164}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=2></size>
 --- !u!1 &2052925431
 GameObject:
   m_ObjectHideFlags: 0
@@ -66390,7 +66016,6 @@ GameObject:
   - component: {fileID: 2052925434}
   - component: {fileID: 2052925433}
   - component: {fileID: 2052925436}
-  - component: {fileID: 2052925435}
   m_Layer: 5
   m_Name: Image (20)
   m_TagString: Untagged
@@ -66456,19 +66081,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2052925431}
   m_CullTransparentMesh: 1
---- !u!114 &2052925435
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2052925431}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Hahaha!
 --- !u!114 &2052925436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66512,7 +66124,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2052925433}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Hahaha!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2054829309
 GameObject:
   m_ObjectHideFlags: 0
@@ -67783,7 +67407,6 @@ GameObject:
   - component: {fileID: 2080760041}
   - component: {fileID: 2080760040}
   - component: {fileID: 2080760039}
-  - component: {fileID: 2080760042}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone) (17)
   m_TagString: Untagged
@@ -67854,16 +67477,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=17></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &2080760040
@@ -67904,19 +67527,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2080760036}
   m_CullTransparentMesh: 1
---- !u!114 &2080760042
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2080760036}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=17></size>
 --- !u!1001 &2082407633
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68624,7 +68234,6 @@ GameObject:
   - component: {fileID: 2118088238}
   - component: {fileID: 2118088237}
   - component: {fileID: 2118088236}
-  - component: {fileID: 2118088239}
   m_Layer: 12
   m_Name: Button (Legacy)(Clone)
   m_TagString: Untagged
@@ -68695,16 +68304,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EmojiUIItem, Assembly-CSharp
-        m_MethodName: onCLickBtn
-        m_Mode: 1
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: <size=60><sprite=0></size>
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &2118088237
@@ -68745,19 +68354,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2118088233}
   m_CullTransparentMesh: 1
---- !u!114 &2118088239
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118088233}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: <size=60><sprite=0></size>
 --- !u!1 &2118274231
 GameObject:
   m_ObjectHideFlags: 0
@@ -69205,7 +68801,6 @@ GameObject:
   - component: {fileID: 2131063296}
   - component: {fileID: 2131063295}
   - component: {fileID: 2131063298}
-  - component: {fileID: 2131063297}
   m_Layer: 5
   m_Name: Image (7)
   m_TagString: Untagged
@@ -69271,19 +68866,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2131063293}
   m_CullTransparentMesh: 1
---- !u!114 &2131063297
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2131063293}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de2d3dc3ebccb3f428ca11e1ecdd4037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  message: Oops!
 --- !u!114 &2131063298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69327,7 +68909,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2131063295}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1623801274}
+        m_TargetAssemblyTypeName: GameGUIController, Assembly-CSharp
+        m_MethodName: SendChatMessage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Oops!
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2136381611
 GameObject:
   m_ObjectHideFlags: 0

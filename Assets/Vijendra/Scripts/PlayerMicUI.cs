@@ -15,7 +15,7 @@ public class PlayerMicUI : MonoBehaviour
 
         if (micImage == null) return;
 
-        micImage.sprite = isMicOn ? micOnSprite : micOffSprite;
+        micImage.sprite = isMicOn ? micOffSprite : micOnSprite;
     }
 
     public bool GetMicStatus()

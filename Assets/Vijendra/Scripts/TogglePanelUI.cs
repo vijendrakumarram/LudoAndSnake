@@ -10,8 +10,6 @@ public class TogglePanelUI : MonoBehaviour
     public Sprite openSprite;
     public Sprite closeSprite;
 
-    private bool isOpen = false;
-
     void Start()
     {
         panel.SetActive(false);
@@ -25,26 +23,16 @@ public class TogglePanelUI : MonoBehaviour
     void OnClick()
     {
         PanelManager.Instance.TogglePanel(this);
-        //if (isOpen)
-        //{
-        //    Close();
-        //}
-        //else
-        //{
-        //    PanelManager.Instance.TogglePanel(this);
-        //}
     }
 
     public void Open()
     {
-        isOpen = true;
         panel.SetActive(true);
         buttonImage.sprite = closeSprite;
     }
 
     public void Close()
     {
-        isOpen = false;
         panel.SetActive(false);
         buttonImage.sprite = openSprite;
     }
