@@ -1358,45 +1358,39 @@ public class PlayFabManager : MonoBehaviourPunCallbacks
     }
 
     public Dictionary<int, int> actorToUIIndex = new Dictionary<int, int>();
-    bool isMappingLocked = false;
 
     public void SetupPlayerMapping()
     {
-        if (isMappingLocked) return; // don't update again
-
         actorToUIIndex.Clear();
 
         Player[] players = PhotonNetwork.PlayerList;
-        Array.Sort(players, (a, b) => a.ActorNumber.CompareTo(b.ActorNumber));
 
-        int myIndex = 0;
+        int myActorNumber = PhotonNetwork.LocalPlayer.ActorNumber;
 
-        for (int i = 0; i < players.Length; i++)
+        int myIndex = Array.FindIndex(players, p => p.ActorNumber == myActorNumber);
+
+        if (myIndex == -1)
         {
-            if (players[i].ActorNumber == PhotonNetwork.LocalPlayer.ActorNumber)
-            {
-                myIndex = i;
-                break;
-            }
+            Debug.LogError("Local player not found!");
+            return;
         }
 
-        for (int i = 0; i < players.Length; i++)
+        int playerCount = players.Length;
+
+        for (int i = 0; i < playerCount; i++)
         {
-            int relativeIndex = (i - myIndex + players.Length) % players.Length;
+            int relativeIndex = (i - myIndex + playerCount) % playerCount;
 
             int uiIndex = relativeIndex;
 
-            // 2 player diagonal
-            if (players.Length == 2)
+            // ✅ 2 Player Diagonal Fix
+            if (playerCount == 2)
+            {
                 uiIndex = (relativeIndex == 0) ? 0 : 2;
+            }
 
             actorToUIIndex[players[i].ActorNumber] = uiIndex;
         }
-    }
-
-    public void LockMapping()
-    {
-        isMappingLocked = true;
     }
 
     private void getOpponentData(string playername, string id, int index)

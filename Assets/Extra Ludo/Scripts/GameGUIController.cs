@@ -2422,11 +2422,11 @@ public class GameGUIController : MonoBehaviourPunCallbacks
 
     private void SendMicStatus(bool isMicOn)
     {
-        int indexToSend = GetMyMappedIndex();
+        int actorNumber = PhotonNetwork.LocalPlayer.ActorNumber;
 
         object[] data = new object[]
         {
-        indexToSend,
+        actorNumber,  // ✅ send actor number
         isMicOn
         };
 
@@ -2440,13 +2440,30 @@ public class GameGUIController : MonoBehaviourPunCallbacks
         PhotonNetwork.RaiseEvent((byte)EnumPhoton.MicToggle, data, options, sendOptions);
     }
 
-    private void HandleMicUI(int index, bool isMicOn)
+    private void HandleMicUI(int actorNumber, bool isMicOn)
     {
-        int mappedIndex = GetUIIndex(index);
+        var manager = GameManager.Instance.playfabManager;
+        var mapping = manager.actorToUIIndex;
+
+        // Agar mapping nahi mila → rebuild
+        if (!mapping.TryGetValue(actorNumber, out int mappedIndex))
+        {
+            Debug.LogWarning("Actor not found → remapping");
+
+            manager.SetupPlayerMapping();
+
+            mapping = manager.actorToUIIndex;
+
+            if (!mapping.TryGetValue(actorNumber, out mappedIndex))
+            {
+                Debug.LogError("Still not found: " + actorNumber);
+                return;
+            }
+        }
 
         int myUIIndex = GetMyMappedIndex();
 
-        // Don't update my own mic UI
+        // ❗ Apna mic UI update mat karo
         if (mappedIndex == myUIIndex)
             return;
 
