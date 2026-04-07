@@ -2445,7 +2445,6 @@ public class GameGUIController : MonoBehaviourPunCallbacks
         var manager = GameManager.Instance.playfabManager;
         var mapping = manager.actorToUIIndex;
 
-        // Agar mapping nahi mila → rebuild
         if (!mapping.TryGetValue(actorNumber, out int mappedIndex))
         {
             Debug.LogWarning("Actor not found → remapping");
@@ -2463,7 +2462,6 @@ public class GameGUIController : MonoBehaviourPunCallbacks
 
         int myUIIndex = GetMyMappedIndex();
 
-        // ❗ Apna mic UI update mat karo
         if (mappedIndex == myUIIndex)
             return;
 
