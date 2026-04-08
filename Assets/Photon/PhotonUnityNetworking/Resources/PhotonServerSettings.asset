@@ -16,7 +16,7 @@ MonoBehaviour:
     AppIdRealtime: 98371316-0fa7-486e-971c-459bace05fac
     AppIdFusion: 
     AppIdChat: 
-    AppIdVoice: 
+    AppIdVoice: a62a3d98-5d44-4e20-baa3-a17bad09c564
     AppVersion: 
     UseNameServer: 1
     FixedRegion: asia
@@ -28,17 +28,23 @@ MonoBehaviour:
     AuthMode: 0
     EnableLobbyStatistics: 0
     NetworkLogging: 1
-  DevRegion: asia
+  DevRegion: in
   PunLogging: 0
   EnableSupportLogger: 0
   RunInBackground: 1
   StartInOfflineMode: 0
   RpcList:
+  - CantHearYou
+  - ChangeColour
   - ClickRpc
   - DestroyRpc
+  - HeresWhy
   - DestroySpaceship
   - Fire
+  - GameOver
+  - Proceed
   - ReceiveData
+  - ReceiveMessage
   - RespawnSpaceship
   - RPC_NextBall
   - RPC_ShowResult
@@ -50,12 +56,6 @@ MonoBehaviour:
   - SyncPos
   - SyncTimerAndBalls
   - TellServerToSync
-  - AddBotRPC
-  - LoadBotsRPC
-  - StartGameSceneRPC
-  - StartWithBotsRPC
-  - GameOver
-  - Proceed
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 1

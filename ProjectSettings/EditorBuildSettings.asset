@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/MainGames/Scenes/SnakeTournamentMode.unity
     guid: f3a48243f90f37d4797ebc7beb781873
+  - enabled: 1
+    path: Assets/Photon/PhotonVoice/Demos/DemoVoicePun/DemoVoicePun-Scene.unity
+    guid: a3f3c3b3816924199acba595045624d2
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: d33ac0341f8ac704f9a102ddfd0c778e,
       type: 2}

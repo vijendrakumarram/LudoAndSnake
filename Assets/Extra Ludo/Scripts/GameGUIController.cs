@@ -16,6 +16,7 @@ using TMPro;
 using Photon.Pun;
 using ExitGames.Client.Photon;
 using Photon.Realtime;
+using System.Text.RegularExpressions;
 //using AssemblyCSharp;
 
 public class GameGUIController : MonoBehaviourPunCallbacks
@@ -89,8 +90,10 @@ public class GameGUIController : MonoBehaviourPunCallbacks
     public GameObject[] PlayersChatBubbles;
     public GameObject[] PlayersChatBubblesText;
     public GameObject[] PlayersChatBubblesImage;
+    public GameObject[] PlayersChatMessagePopup;
     private GameObject[] ActivePlayers;
     public GameObject[] PlayersAvatarsButton;
+    public GameObject[] PlayersMic;
 
     private List<Sprite> avatars;
     private List<string> names;
@@ -128,6 +131,34 @@ public class GameGUIController : MonoBehaviourPunCallbacks
     private DateTime focusLostTime;
     public string currentRoomID = "";
     int finalamount;
+
+    #region Chat
+
+    [Header("Message UI")]
+    public Transform msgContainer;
+    public GameObject myMsgPrefab;
+    public GameObject myEmojiMsgPrefab;
+    public GameObject otherMsgPrefab;
+    public GameObject otherEmojiMsgPrefab;
+
+    [Header("Input")]
+    public Button sendMsgButton;
+    public TMP_InputField inputField;
+
+    [Header("Scroll")]
+    public ScrollRect chatScroll;
+
+    [Header("Popups")]
+    public List<ChatMessagePopup> chatMessagePopups;
+
+    private static readonly Regex emojiRegex = new Regex("<sprite=.*?>", RegexOptions.Compiled);
+    #endregion
+
+    private void OnEnable()
+    {
+        inputField.ActivateInputField();
+    }
+
     // Use this for initialization
     void Start()
     {
@@ -283,7 +314,10 @@ public class GameGUIController : MonoBehaviourPunCallbacks
         {
             StartCoroutine(IncrementChance(PlayerPrefs.GetString("PID"),GameManager.Instance.league_id));
         }
+
+        sendMsgButton.onClick.AddListener(() => SendChatMessage(inputField.text));
     }
+
     public void CheckInternet()
     {
         if (Application.internetReachability == NetworkReachability.NotReachable)
@@ -1806,47 +1840,66 @@ public class GameGUIController : MonoBehaviourPunCallbacks
         }
         else if (eventCode == (byte)EnumPhoton.SendChatMessage)
         {
-            string[] message = ((string)content).Split(';');
-            string str = message[1];
-            string[] name = str.Split('|');
+            object[] data = (object[])photonEvent.CustomData;
 
-            Debug.Log("======playerObjects======" + playerObjects.Count + "===========" + name[0] + "==========" + name[1]);
+            int actorNumber = (int)data[0];
+            string sender = (string)data[1];
+            string message = (string)data[2];
 
-            for (int i = 0; i < playerObjects.Count; i++)
+            bool isMine = actorNumber == PhotonNetwork.LocalPlayer.ActorNumber;
+
+            ChatMessage chatMsg = new ChatMessage
             {
-                if (playerObjects[i].id.Equals(name[1]))
-                {
-                    Debug.Log("check ==" + playerObjects[i].ChatbubbleImage.gameObject.name);
-                    playerObjects[i].ChatBubbleText.SetActive(true);
-                    playerObjects[i].ChatbubbleImage.SetActive(false);
-                    playerObjects[i].ChatBubbleText.GetComponent<Text>().text = message[0];
-                    playerObjects[i].ChatBubble.GetComponent<Animator>().Play("MessageBubbleAnimation");
-                }
-            }
+                actorNumber = actorNumber,
+                sender = sender,
+                message = message
+            };
+
+            HandleMessage(chatMsg, isMine);
         }
-        else if (eventCode == (byte)EnumPhoton.SendChatEmojiMessage)
-        {
-            string[] message = ((string)content).Split(';');
-            Debug.Log("Received message " + message[0] + " from " + message[1]);
+        //else if (eventCode == (byte)EnumPhoton.SendChatMessage)
+        //{
+        //    string[] message = ((string)content).Split(';');
+        //    string str = message[1];
+        //    string[] name = str.Split('|');
 
-            for (int i = 0; i < playerObjects.Count; i++)
-            {
-                if (playerObjects[i].id.Equals(message[1]))
-                {
-                    playerObjects[i].ChatBubbleText.SetActive(false);
-                    playerObjects[i].ChatbubbleImage.SetActive(true);
-                    int index = int.Parse(message[0]);
+        //    Debug.Log("======playerObjects======" + playerObjects.Count + "===========" + name[0] + "==========" + name[1]);
 
-                    if (index > emojiSprites.Length - 1)
-                    {
-                        index = emojiSprites.Length - 1; // Prevent index out of range
-                    }
+        //    for (int i = 0; i < playerObjects.Count; i++)
+        //    {
+        //        if (playerObjects[i].id.Equals(name[1]))
+        //        {
+        //            Debug.Log("check ==" + playerObjects[i].ChatbubbleImage.gameObject.name);
+        //            playerObjects[i].ChatBubbleText.SetActive(true);
+        //            playerObjects[i].ChatbubbleImage.SetActive(false);
+        //            playerObjects[i].ChatBubbleText.GetComponent<Text>().text = message[0];
+        //            playerObjects[i].ChatBubble.GetComponent<Animator>().Play("MessageBubbleAnimation");
+        //        }
+        //    }
+        //}
+        //else if (eventCode == (byte)EnumPhoton.SendChatEmojiMessage)
+        //{
+        //    string[] message = ((string)content).Split(';');
+        //    Debug.Log("Received message " + message[0] + " from " + message[1]);
 
-                    playerObjects[i].ChatbubbleImage.GetComponent<Image>().sprite = emojiSprites[index];
-                    playerObjects[i].ChatBubble.GetComponent<Animator>().Play("MessageBubbleAnimation");
-                }
-            }
-        }
+        //    for (int i = 0; i < playerObjects.Count; i++)
+        //    {
+        //        if (playerObjects[i].id.Equals(message[1]))
+        //        {
+        //            playerObjects[i].ChatBubbleText.SetActive(false);
+        //            playerObjects[i].ChatbubbleImage.SetActive(true);
+        //            int index = int.Parse(message[0]);
+
+        //            if (index > emojiSprites.Length - 1)
+        //            {
+        //                index = emojiSprites.Length - 1; // Prevent index out of range
+        //            }
+
+        //            playerObjects[i].ChatbubbleImage.GetComponent<Image>().sprite = emojiSprites[index];
+        //            playerObjects[i].ChatBubble.GetComponent<Animator>().Play("MessageBubbleAnimation");
+        //        }
+        //    }
+        //}
         else if (eventCode == (byte)EnumPhoton.AddFriend)
         {
             if (PlayerPrefs.GetInt(StaticStrings.FriendsRequestesKey, 0) == 0)
@@ -1865,6 +1918,16 @@ public class GameGUIController : MonoBehaviourPunCallbacks
             string message = (string)content;
             SetFinishGame(message, false);
         }
+        else if (eventCode == (byte)EnumPhoton.MicToggle)
+        {
+            object[] data = (object[])content;
+
+            int index = (int)data[0];
+            bool isMicOn = (bool)data[1];
+
+            HandleMicUI(index, isMicOn);
+        }
+
         if (GameManager.Instance.classicMode)
         {
             CheckPlayersIfShouldFinishGame(true);
@@ -1881,12 +1944,7 @@ public class GameGUIController : MonoBehaviourPunCallbacks
             Debug.Log("Set Turn2");
             TournamentTurns++;
             GameManager.Instance.miniGame.setMyTurn();
-
-
         }
-
-
-
 
         StartTimer();
     }
@@ -2385,4 +2443,215 @@ public class GameGUIController : MonoBehaviourPunCallbacks
         }
     }
 
+    #region VOICE
+    
+    bool isMuted;
+
+    public void OnMicButtonClick()
+    {
+        isMuted = !isMuted;
+        bool isMicOn = !isMuted;
+
+        SendMicStatus(isMicOn);
+    }
+
+    private void SendMicStatus(bool isMicOn)
+    {
+        object[] data = new object[]
+        {
+                PhotonNetwork.LocalPlayer.ActorNumber,
+                isMicOn
+        };
+
+        PhotonNetwork.RaiseEvent(
+            (byte)EnumPhoton.MicToggle,
+            data,
+            new RaiseEventOptions { Receivers = ReceiverGroup.All },
+            new SendOptions { Reliability = true }
+        );
+    }
+
+    private void HandleMicUI(int actorNumber, bool isMicOn)
+    {
+        int index = GetUIIndex(actorNumber);
+        if (index == -1) return;
+
+        if (index == GetMyMappedIndex()) return;
+
+        if (index < PlayersMic.Length)
+        {
+            PlayerMicUI playerMicUI = PlayersMic[index].GetComponent<PlayerMicUI>();
+            
+            if (playerMicUI) 
+                playerMicUI.SetMic(isMicOn);
+        }
+    }
+
+    #endregion
+
+
+    #region CHAT
+
+    public void SendChatMessage(string message)
+    {
+        if (!msgContainer.gameObject.activeInHierarchy)
+        {
+            TogglePanelUI panel = PanelManager.Instance.GetPanelByIndex(0);
+
+            if (panel != null)
+            {
+                PanelManager.Instance.TogglePanel(panel);
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(message)) return;
+
+        object[] data = new object[]
+        {
+                PhotonNetwork.LocalPlayer.ActorNumber,
+                PhotonNetwork.NickName,
+                message
+        };
+
+        PhotonNetwork.RaiseEvent(
+            (byte)EnumPhoton.SendChatMessage,
+            data,
+            new RaiseEventOptions { Receivers = ReceiverGroup.All },
+            new SendOptions { Reliability = true }
+        );
+
+        inputField.text = "";
+    }
+
+    private void HandleMessage(ChatMessage chatMsg, bool isMine)
+    {
+        if (isMine)
+        {
+            CreateMessage(chatMsg, true);
+            ScrollToBottom();
+            return;
+        }
+
+        if (msgContainer.gameObject.activeInHierarchy)
+        {
+            CreateMessage(chatMsg, false);
+            ScrollToBottom();
+        }
+        else
+        {
+            int index = GetUIIndex(chatMsg.actorNumber);
+            if (index == -1) return;
+
+            if (IsValidIndex(index))
+            {
+                ShowPopup(chatMsg, index);
+            }
+
+            // Store message anyway
+            CreateMessage(chatMsg, false);
+        }
+    }
+
+    private void CreateMessage(ChatMessage chatMsg, bool isMine)
+    {
+        GameObject prefab = GetPrefab(chatMsg.message, isMine);
+        GameObject go = Instantiate(prefab, msgContainer);
+
+        go.transform.GetChild(0).GetChild(0)
+                .GetComponent<TextMeshProUGUI>().text = chatMsg.message;
+
+        go.transform.GetChild(1)
+            .GetComponent<TextMeshProUGUI>().text = "@" + chatMsg.sender;
+    }
+
+    private GameObject GetPrefab(string message, bool isMine)
+    {
+        bool isEmoji = message.Contains("<sprite=");
+
+        if (isMine)
+            return isEmoji ? myEmojiMsgPrefab : myMsgPrefab;
+        else
+            return isEmoji ? otherEmojiMsgPrefab : otherMsgPrefab;
+    }
+
+    private void ShowPopup(ChatMessage chatMsg, int index)
+    {
+        var popup = chatMessagePopups[index];
+        popup.gameObject.SetActive(true);
+        popup.SetText(chatMsg.message);
+
+        StartCoroutine(HidePopup(popup));
+    }
+
+    private IEnumerator HidePopup(ChatMessagePopup popup)
+    {
+        yield return new WaitForSeconds(2f);
+        popup.gameObject.SetActive(false);
+    }
+
+    #endregion
+
+    #region UTILS
+
+    private int GetUIIndex(int actorNumber)
+    {
+        var manager = GameManager.Instance.playfabManager;
+        var mapping = manager.actorToUIIndex;
+
+        if (!mapping.TryGetValue(actorNumber, out int index))
+        {
+            manager.SetupPlayerMapping();
+            mapping = manager.actorToUIIndex;
+
+            if (!mapping.TryGetValue(actorNumber, out index))
+                return -1;
+        }
+
+        return index;
+    }
+
+    private bool IsValidIndex(int index)
+    {
+        return index >= 0 && index < chatMessagePopups.Count;
+    }
+
+    private void ScrollToBottom()
+    {
+        Canvas.ForceUpdateCanvases();
+        chatScroll.verticalNormalizedPosition = 0f;
+    }
+
+    private int GetMyMappedIndex()
+    {
+        if (ActivePlayersInRoom == 2)
+        {
+            if (SecondPlayerOnDiagonal)
+                return myIndex == 0 ? 0 : 3;
+            else
+                return myIndex;
+        }
+
+        return myIndex;
+    }
+
+    #endregion
+}
+
+[System.Serializable]
+public class ChatMessage
+{
+    public string sender;
+    public string message;
+    public string time;
+    public int actorNumber;
+
+    public ChatMessage() { }
+
+    public ChatMessage(string sender, string msg, int actorNumber)
+    {
+        this.sender = sender;
+        message = msg;
+        time = System.DateTime.Now.ToString("HH:mm");
+        this.actorNumber = actorNumber;
+    }
 }

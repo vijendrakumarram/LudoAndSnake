@@ -188,10 +188,6 @@ public class PlayFabManager : MonoBehaviourPunCallbacks
             PhotonNetwork.ConnectUsingSettings();
             Debug.Log("Connecting to Photon...");
         }
-
-
-
-
     }
 
     void Update()
@@ -1222,8 +1218,6 @@ public class PlayFabManager : MonoBehaviourPunCallbacks
         }
     }
 
-
-
     int mytupe;
 
     public void CreatePrivateRoom()
@@ -1359,6 +1353,44 @@ public class PlayFabManager : MonoBehaviourPunCallbacks
 
         getOpponentData(newPlayer.NickName.Split('|')[0], newPlayer.NickName.Split('|')[1], index);
         // StartCoroutine(StartGameSceneWithDelay(2));
+
+        SetupPlayerMapping();
+    }
+
+    public Dictionary<int, int> actorToUIIndex = new Dictionary<int, int>();
+
+    public void SetupPlayerMapping()
+    {
+        actorToUIIndex.Clear();
+
+        Player[] players = PhotonNetwork.PlayerList;
+
+        int myActorNumber = PhotonNetwork.LocalPlayer.ActorNumber;
+
+        int myIndex = Array.FindIndex(players, p => p.ActorNumber == myActorNumber);
+
+        if (myIndex == -1)
+        {
+            Debug.LogError("Local player not found!");
+            return;
+        }
+
+        int playerCount = players.Length;
+
+        for (int i = 0; i < playerCount; i++)
+        {
+            int relativeIndex = (i - myIndex + playerCount) % playerCount;
+
+            int uiIndex = relativeIndex;
+
+            // ✅ 2 Player Diagonal Fix
+            if (playerCount == 2)
+            {
+                uiIndex = (relativeIndex == 0) ? 0 : 2;
+            }
+
+            actorToUIIndex[players[i].ActorNumber] = uiIndex;
+        }
     }
 
     private void getOpponentData(string playername, string id, int index)
