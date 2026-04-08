@@ -5,12 +5,11 @@ using ExitGames.Client.Photon;
 
 using UnityEngine;
 using Photon.Pun;
-using UnityEngine.EventSystems;
+using System.Linq;
 
 public class LudoGameController : MonoBehaviourPun, IMiniGame
 {
-
-    public GameObject[] dice;
+    //public GameObject[] dice;
     public GameObject GameGui;
     public GameGUIController gUIController;
     public GameObject[] Pawns1;
@@ -29,6 +28,9 @@ public class LudoGameController : MonoBehaviourPun, IMiniGame
     public int finishedPawns = 0;
     private int botCounter = 0;
     private List<GameObject> botPawns;
+
+    public List<int> currentDiceValues = new List<int>();
+
     public void HighlightPawnsToMove(int player, int steps)
     {
 
@@ -249,50 +251,15 @@ public class LudoGameController : MonoBehaviourPun, IMiniGame
 
     public void RollDiceWithDelay()
     {
-        if (!GameManager.Instance.isLocalMultiplayer && !GameManager.Instance.offlineMode)
-        {    // GameManager.Instance.currentPlayer.dice.GetComponent<GameDiceController>().RollDiceBot(GameManager.Instance.botDiceValues[(botCounter + 1) % GameManager.Instance.botDelays.Count]);
-            if (GameManager.Instance.BotMoves1 == 100 || GameManager.Instance.BotMoves1 == 0)
-            {
-                GameManager.Instance.currentPlayer.dice.GetComponent<GameDiceController>().RollDiceBot(UnityEngine.Random.Range(1, 7));
-            }
-            else if (GameManager.Instance.IntelPlayerBot == GameManager.Instance.currentPlayer.pawns[0].GetComponent<LudoPawnController>().GetPlayerIndex())
-            {
-
-                GameManager.Instance.currentPlayer.dice.GetComponent<GameDiceController>().RollDiceBot(GameManager.Instance.BotMoves1);
-                if (GameManager.Instance.BotMoves1 != 100 && GameManager.Instance.BotMoves2 != 100)
-                {
-                    GameManager.Instance.BotMoves1 = GameManager.Instance.BotMoves2;
-                    GameManager.Instance.BotMoves2 = 100;
-                    return;
-                }
-                else
-                if (GameManager.Instance.BotMoves1 != 100 && GameManager.Instance.BotMoves3 != 100)
-                {
-                    GameManager.Instance.BotMoves1 = GameManager.Instance.BotMoves3;
-                    GameManager.Instance.BotMoves3 = 100;
-                    return;
-                }
-                else
-                {
-                    GameManager.Instance.BotMoves1 = 100;
-                    GameManager.Instance.BotMoves2 = 100;
-                    GameManager.Instance.BotMoves3 = 100;
-                }
-
-            }
-            else
-            {
-                GameManager.Instance.currentPlayer.dice.GetComponent<GameDiceController>().RollDiceBot(UnityEngine.Random.Range(1, 7));
-            }
-        }
-        else
-        if (GameManager.Instance.isPlayingWithComputer && GameManager.Instance.offlineMode)
-        {
-            int u = Random.Range(1, 7); print("Rolloing Computer vs");
-            GameManager.Instance.currentPlayer.dice.GetComponent<GameDiceController>().RollDiceBot(u);
-        }
+        Invoke(nameof(RollBotDice), Random.Range(1f, 3f));
     }
 
+    void RollBotDice()
+    {
+        GameManager.Instance.currentPlayer.dice
+            .GetComponent<DiceManager>()
+            .RollAllDice(true);
+    }
 
     void IMiniGame.CheckShot()
     {
@@ -303,14 +270,37 @@ public class LudoGameController : MonoBehaviourPun, IMiniGame
     {
         SixStepsCount = 0;
         GameManager.Instance.diceShot = false;
-        dice[0].GetComponent<GameDiceController>().EnableShot();
+
+        var diceContainer = GameManager.Instance.currentPlayer.dice;
+
+        foreach (Transform d in diceContainer.transform)
+        {
+            var diceCtrl = d.GetComponent<GameDiceController>();
+            if (diceCtrl != null)
+            {
+                diceCtrl.isMyDice = true;
+                diceCtrl.EnableShot();
+            }
+        }
     }
 
     void IMiniGame.setOpponentTurn()
     {
         SixStepsCount = 0;
         GameManager.Instance.diceShot = false;
-        dice[0].GetComponent<GameDiceController>().DisableShot();
+
+        var diceContainer = GameManager.Instance.currentPlayer.dice;
+
+        foreach (Transform d in diceContainer.transform)
+        {
+            var diceCtrl = d.GetComponent<GameDiceController>();
+            if (diceCtrl != null)
+            {
+                diceCtrl.isMyDice = false;
+                diceCtrl.DisableShot();
+            }
+        }
+
         Unhighlight();
     }
 
@@ -365,11 +355,44 @@ public class LudoGameController : MonoBehaviourPun, IMiniGame
         if (eventCode == (int)EnumGame.DiceRoll)
         {
             gUIController.PauseTimers();
-            string[] data = ((string)content).Split(';');
-            steps = int.Parse(data[0]);
-            int pl = int.Parse(data[1]);
 
-            GameManager.Instance.playerObjects[pl].dice.GetComponent<GameDiceController>().RollDiceStart(steps);
+            object[] data = (object[])content;
+
+            object[] values = (object[])data[0];
+            int pl = (int)data[1];
+
+            var playerObj = GameManager.Instance.playerObjects[pl];
+
+            List<int> diceValues = values.Select(x => (int)x).ToList();
+
+            // ✅ STORE VALUES
+            this.currentDiceValues = diceValues;
+
+            var diceContainer = playerObj.dice;
+
+            // ✅ APPLY VALUES TO ALL DICE
+            for (int i = 0; i < diceValues.Count; i++)
+            {
+                int val = diceValues[i];
+
+                diceContainer.transform.GetChild(i)
+                    .GetComponent<GameDiceController>()
+                    .RollDiceStart(val);
+            }
+
+            // ✅ ENABLE CLICK FOR CURRENT PLAYER
+            if (pl == gUIController.GetCurrentPlayerIndex())
+            {
+                foreach (Transform d in diceContainer.transform)
+                {
+                    var diceCtrl = d.GetComponent<GameDiceController>();
+                    if (diceCtrl != null)
+                    {
+                        diceCtrl.isMyDice = true;
+                        diceCtrl.EnableShot();
+                    }
+                }
+            }
         }
         else if (eventCode == (int)EnumGame.PawnMove)
         {

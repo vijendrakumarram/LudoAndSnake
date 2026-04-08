@@ -16,7 +16,7 @@ EditorBuildSettings:
     guid: ab6ddf6ebca151b4da3ef5ff8a52201c
   - enabled: 1
     path: Assets/MainGames/Scenes/LudoGame.unity
-    guid: 000fe16d7c9ac2d478bd5b3726cd3864
+    guid: 1da34226fbbc94c48aefc5a7b9d2a4ae
   - enabled: 1
     path: Assets/MainGames/Scenes/SnakenLadder.unity
     guid: 2f84d4ce7b47c05429c025604e519dce
