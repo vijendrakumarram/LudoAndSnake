@@ -229,6 +229,8 @@ public class GameManager
     public int secondplaceprize = 0;
     public bool JoinedByID = false;
 
+    public int selectedDiceCount = 1; // default 1
+
     public void resetAllData()
     {
         avatarIndex = "0";
