@@ -16,7 +16,7 @@ using SimpleJSON;
 using ExitGames.Client.Photon;
 using System.Security.Cryptography;
 using Photon.Realtime;
-
+using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 [System.Serializable]
 public class ReferralDetails
@@ -937,7 +937,6 @@ public class PlayFabManager : MonoBehaviourPunCallbacks
 
         isInLobby = true;
     }
-
     public void JoinRoomAndStartGame()
     {
         Debug.Log("Join Room and Start Game Called");
@@ -945,18 +944,25 @@ public class PlayFabManager : MonoBehaviourPunCallbacks
         string gamename = GameManager.Instance.isSankenLadder ? "Snake" :
                           GameManager.Instance.classicMode ? "ClassicMode" : "TimerMode";
 
-        string matchKey = GameManager.Instance.mode.ToString() + GameManager.Instance.type.ToString() +
-                          GameManager.Instance.payoutCoins.ToString() + gamename;
+        string matchKey = GameManager.Instance.mode.ToString() +
+                          GameManager.Instance.type.ToString() +
+                          GameManager.Instance.payoutCoins.ToString() +
+                          gamename;
 
-        ExitGames.Client.Photon.Hashtable expectedCustomRoomProperties = new ExitGames.Client.Photon.Hashtable()
+        int diceValue = GameManager.Instance.selectedDiceCount;
+
+        ExitGames.Client.Photon.Hashtable expectedProps = new ExitGames.Client.Photon.Hashtable()
     {
-        { "m", matchKey }
+        { "m", matchKey },
+        { "dice", diceValue } // ✅ FIX
     };
 
-        StartCoroutine(TryToJoinRandomRoom(expectedCustomRoomProperties));
+        Debug.Log($"JOIN REQUEST => m:{matchKey}, dice:{diceValue}");
+
+        StartCoroutine(TryToJoinRandomRoom(expectedProps));
     }
 
-    public IEnumerator TryToJoinRandomRoom(ExitGames.Client.Photon.Hashtable roomOptions)
+    public IEnumerator TryToJoinRandomRoom(ExitGames.Client.Photon.Hashtable expectedProps)
     {
         while (true)
         {
@@ -969,53 +975,63 @@ public class PlayFabManager : MonoBehaviourPunCallbacks
             {
                 if (PhotonNetwork.Server == ServerConnection.GameServer)
                 {
-                    Debug.Log("On GameServer. Disconnecting and Reconnecting...");
+                    Debug.Log("On GameServer. Reconnecting...");
                     StartCoroutine(HandleReconnect());
                 }
             }
             else
             {
                 Debug.Log("Joining Random Room...");
-                PhotonNetwork.JoinRandomRoom(roomOptions, 0);
-                yield break; // Exit coroutine once we attempt to join a room
+                PhotonNetwork.JoinRandomRoom(expectedProps, 0);
+                yield break;
             }
 
             yield return new WaitForSeconds(0.5f);
         }
     }
 
-
-
     public override void OnJoinRandomFailed(short returnCode, string message)
     {
-        Debug.Log("Failed to join random room. Reason: " + message);
+        Debug.Log("JoinRandomRoom Failed: " + message);
+
+        string gamename = GameManager.Instance.isSankenLadder ? "Snake" :
+                          GameManager.Instance.classicMode ? "ClassicMode" : "TimerMode";
+
+        int maxPlayers = GameManager.Instance.type == MyGameType.TwoPlayer ? 2 : 4;
+        GameManager.Instance.requiredPlayers = maxPlayers;
+
+        string matchKey = GameManager.Instance.mode.ToString() +
+                          GameManager.Instance.type.ToString() +
+                          GameManager.Instance.payoutCoins.ToString() +
+                          gamename;
+
+        int diceValue = GameManager.Instance.selectedDiceCount;
+
+        Debug.Log($"CREATE FLOW => m:{matchKey}, dice:{diceValue}");
+
+        ExitGames.Client.Photon.Hashtable props = new ExitGames.Client.Photon.Hashtable()
+    {
+        { "m", matchKey },
+        { "dice", diceValue }
+    };
 
         RoomOptions roomOptions = new RoomOptions
         {
+            MaxPlayers = (byte)maxPlayers,
             PlayerTtl = 120000,
             EmptyRoomTtl = 120000,
             CleanupCacheOnLeave = false,
-            CustomRoomPropertiesForLobby = new string[] { "m" }
+
+            IsVisible = true,
+            IsOpen = true,
+
+            CustomRoomProperties = props,
+            CustomRoomPropertiesForLobby = new string[] { "m", "dice" }
         };
 
-        string gamename = GameManager.Instance.isSankenLadder ? "Snake" :
-                           GameManager.Instance.classicMode ? "ClassicMode" : "TimerMode";
-
-        int mytype = GameManager.Instance.type == MyGameType.TwoPlayer ? 2 : 4;
-
-        string matchKey = GameManager.Instance.mode.ToString() + GameManager.Instance.type.ToString() +
-                          GameManager.Instance.payoutCoins.ToString() + gamename;
-
-        roomOptions.MaxPlayers = mytype;
-        GameManager.Instance.requiredPlayers = mytype;
-        roomOptions.CustomRoomProperties = new ExitGames.Client.Photon.Hashtable()
-    {
-        { "m", matchKey }
-    };
-
-        StartCoroutine(TryToCreateGameAfterFailedToJoinRandom(roomOptions));
+        // ✅ IMPORTANT FIX: retry join before creating
+        StartCoroutine(TryToCreateGameAfterFailedToJoinRandom(roomOptions, props));
     }
-
 
     public string generateBotMoves()
     {
@@ -1101,40 +1117,54 @@ public class PlayFabManager : MonoBehaviourPunCallbacks
         //  isInMaster = false;
     }
 
-    public IEnumerator TryToCreateGameAfterFailedToJoinRandom(RoomOptions roomOptions)
+    public IEnumerator TryToCreateGameAfterFailedToJoinRandom(RoomOptions roomOptions, ExitGames.Client.Photon.Hashtable expectedProps)
     {
+        // ✅ STEP 1: Wait (room visibility delay fix)
+        yield return new WaitForSeconds(1f);
+
+        // ✅ STEP 2: Retry join first
+        Debug.Log("Retrying JoinRandomRoom before creating room...");
+        PhotonNetwork.JoinRandomRoom(expectedProps, 0);
+
+        // Wait for result
+        yield return new WaitForSeconds(1.5f);
+
+        // ✅ STEP 3: If joined → STOP
+        if (PhotonNetwork.InRoom)
+        {
+            Debug.Log("Joined existing room. No need to create.");
+            yield break;
+        }
+
+        // ✅ STEP 4: Otherwise create room (your original logic)
         while (true)
         {
             if (isInLobby && isInMaster)
             {
                 string roomName = "";
+
                 for (int i = 0; i < 4; i++)
                 {
-                    roomName = roomName + UnityEngine.Random.Range(0, 10);
+                    roomName += UnityEngine.Random.Range(0, 10);
                 }
+
                 if (GameManager.Instance.isHancricket)
-                {
                     roomName = "CRIC" + roomName;
-                }
                 else if (GameManager.Instance.isSankenLadder)
-                {
                     roomName = "SNAKE" + roomName;
-                }
                 else
-                {
                     roomName = "LUDO" + roomName;
-                }
+
+                Debug.Log("Creating Room: " + roomName);
+
                 PhotonNetwork.CreateRoom(roomName, roomOptions, TypedLobby.Default);
-
-
                 break;
             }
-            else
-            {
-                yield return new WaitForSeconds(0.05f);
-            }
+
+            yield return new WaitForSeconds(0.05f);
         }
     }
+
 
     private IEnumerator HandleReconnect()
     {
