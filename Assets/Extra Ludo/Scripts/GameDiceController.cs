@@ -46,8 +46,6 @@ public class GameDiceController : MonoBehaviour
         diceValueObject.SetActive(false);
         diceAnim.SetActive(true);
         diceAnim.GetComponent<Animator>().Play("RollDiceAnimation");
-
-        Invoke(nameof(SetDiceValue), 0.5f);
     }
 
     public void SetDiceValue()

@@ -15,9 +15,6 @@ public class LudoPawnController : MonoBehaviour
     private int totalkill;
     public GameObject pawnTop;
     public GameObject pawnTopMultiple;
-
-    public GameObject dice;
-    private GameDiceController diceController;
     public GameObject pawnInJoint = null;
     public bool mainInJoint = false;
     public GameObject highlight;
@@ -52,11 +49,7 @@ public class LudoPawnController : MonoBehaviour
 
     void Start()
     {
-        int check = PlayerPrefs.GetInt("SoundEnabled");
         fixedOpponentPositions = null;
-
-        diceController = dice.GetComponent<GameDiceController>();
-        PAC = diceController.gameObject.transform.parent.GetComponent<PlayerAvatarController>();
         ludoController = GameObject.Find("GameSpecific").GetComponent<LudoGameController>();
         rect = GetComponent<RectTransform>();
         initScale = rect.localScale;
@@ -110,9 +103,6 @@ public class LudoPawnController : MonoBehaviour
         }
     }
 
-
-
-
     private int GetStoredOrNewSnakeLadderPos(int pawnIndex)
     {
         string key = "SnakePawnPos_" + pawnIndex;
@@ -125,8 +115,8 @@ public class LudoPawnController : MonoBehaviour
 
         // Define 12 unique positions only once
         List<int> fixedPositions = new List<int> {
-        3, 7, 12, 16, 22, 26, 33, 38, 44, 52, 61, 69
-    };
+            3, 7, 12, 16, 22, 26, 33, 38, 44, 52, 61, 69
+        };
 
         // Check which positions are already used by other pawns
         List<int> takenPositions = new List<int>();
@@ -162,8 +152,6 @@ public class LudoPawnController : MonoBehaviour
         }
         PlayerPrefs.Save();
     }
-
-
 
     private int GetStoredOrNewOpponentPosition(int pawnIndex)
     {
@@ -862,7 +850,7 @@ public class LudoPawnController : MonoBehaviour
                 {
                     if (ludoController.nextShotPossible)
                     {
-                        GameManager.Instance.currentPlayer.dice.GetComponent<GameDiceController>().EnableShot();
+                        GameManager.Instance.currentPlayer.diceManager.GetComponent<DiceManager>().EnableShot();
                         ludoController.gUIController.restartTimer();
                     }
                     else

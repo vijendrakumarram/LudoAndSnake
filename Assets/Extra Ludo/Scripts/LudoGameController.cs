@@ -256,9 +256,7 @@ public class LudoGameController : MonoBehaviourPun, IMiniGame
 
     void RollBotDice()
     {
-        GameManager.Instance.currentPlayer.dice
-            .GetComponent<DiceManager>()
-            .RollAllDice(true);
+        GameManager.Instance.currentPlayer.diceManager.GetComponent<DiceManager>().RollAllDice(true);
     }
 
     void IMiniGame.CheckShot()
@@ -270,17 +268,14 @@ public class LudoGameController : MonoBehaviourPun, IMiniGame
     {
         SixStepsCount = 0;
         GameManager.Instance.diceShot = false;
+       
+        var diceMng = GameManager.Instance.currentPlayer.diceManager;
 
-        var diceContainer = GameManager.Instance.currentPlayer.dice;
+        DiceManager dicemanager = diceMng.GetComponent<DiceManager>();
 
-        foreach (Transform d in diceContainer.transform)
+        if (dicemanager != null)
         {
-            var diceCtrl = d.GetComponent<GameDiceController>();
-            if (diceCtrl != null)
-            {
-                diceCtrl.isMyDice = true;
-                diceCtrl.EnableShot();
-            }
+            dicemanager.EnableShot();
         }
     }
 
@@ -289,16 +284,13 @@ public class LudoGameController : MonoBehaviourPun, IMiniGame
         SixStepsCount = 0;
         GameManager.Instance.diceShot = false;
 
-        var diceContainer = GameManager.Instance.currentPlayer.dice;
+        var diceMng = GameManager.Instance.currentPlayer.diceManager;
 
-        foreach (Transform d in diceContainer.transform)
+        DiceManager dicemanager = diceMng.GetComponent<DiceManager>();
+
+        if (dicemanager != null)
         {
-            var diceCtrl = d.GetComponent<GameDiceController>();
-            if (diceCtrl != null)
-            {
-                diceCtrl.isMyDice = false;
-                diceCtrl.DisableShot();
-            }
+            dicemanager.DisableShot();
         }
 
         Unhighlight();
@@ -368,25 +360,29 @@ public class LudoGameController : MonoBehaviourPun, IMiniGame
             // ✅ STORE VALUES
             this.currentDiceValues = diceValues;
 
-            var diceContainer = playerObj.dice;
+            var diceList = playerObj.dice;
 
-            // ✅ APPLY VALUES TO ALL DICE
-            for (int i = 0; i < diceValues.Count; i++)
+            int count = Mathf.Min(diceValues.Count, diceList.Length);
+
+            for (int i = 0; i < count; i++)
             {
-                int val = diceValues[i];
+                var diceObj = diceList[i];
 
-                diceContainer.transform.GetChild(i)
-                    .GetComponent<GameDiceController>()
-                    .RollDiceStart(val);
+                if (diceObj != null && diceObj.TryGetComponent<GameDiceController>(out var diceController))
+                {
+                    diceController.RollDiceStart(diceValues[i]);
+                }
             }
 
-            // ✅ ENABLE CLICK FOR CURRENT PLAYER
             if (pl == gUIController.GetCurrentPlayerIndex())
             {
-                foreach (Transform d in diceContainer.transform)
+                var newdiceList = playerObj.dice;
+
+                for (int i = 0; i < newdiceList.Length; i++)
                 {
-                    var diceCtrl = d.GetComponent<GameDiceController>();
-                    if (diceCtrl != null)
+                    var diceObj = newdiceList[i];
+
+                    if (diceObj != null && diceObj.TryGetComponent<GameDiceController>(out var diceCtrl))
                     {
                         diceCtrl.isMyDice = true;
                         diceCtrl.EnableShot();

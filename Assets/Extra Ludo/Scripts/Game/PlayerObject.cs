@@ -1,19 +1,15 @@
-using System.Collections.Generic;
-
 using UnityEngine;
 
 public class PlayerObject
 {
-
     // LUDO
-    public GameObject dice;
+    public GameObject diceManager;
+    public GameObject[] dice;
     public GameObject[] pawns;
     public GameObject homeLockObjects;
     public bool canEnterHome = false;
 
-
     // END LUDO
-
 
     public string name;
     public Sprite avatar;

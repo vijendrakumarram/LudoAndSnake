@@ -17,6 +17,7 @@ using Photon.Pun;
 using ExitGames.Client.Photon;
 using Photon.Realtime;
 using System.Text.RegularExpressions;
+using System.Reflection;
 //using AssemblyCSharp;
 
 public class GameGUIController : MonoBehaviourPunCallbacks
@@ -51,7 +52,7 @@ public class GameGUIController : MonoBehaviourPunCallbacks
     private bool AllPlayersReady = false;
     // LUDO
     public MultiDimensionalGameObject[] PlayersPawns;
-    public GameObject[] PlayersDices;
+    public List<PlayerDiceList> PlayersDicesList;
     public GameObject[] HomeLockObjects;
     private bool chanceIncremented = false;
 
@@ -591,7 +592,19 @@ public class GameGUIController : MonoBehaviourPunCallbacks
                     PlayersAvatarsButton[2].GetComponent<Button>().onClick.AddListener(() => ButtonClick(id));
 
                     // LUDO
-                    playerObjects[i].dice = PlayersDices[2];
+                    //playerObjects[i].dice = PlayersDices[2];
+
+                    if (playerObjects[i].dice == null)
+                        playerObjects[i].dice = new GameObject[4];
+                    
+                    playerObjects[i].dice[0] = PlayersDicesList[2].dices[0];
+                    playerObjects[i].dice[1] = PlayersDicesList[2].dices[1];
+                    playerObjects[i].dice[2] = PlayersDicesList[2].dices[2];
+                    playerObjects[i].dice[3] = PlayersDicesList[2].dices[3];
+
+                    playerObjects[i].diceManager = PlayersDicesList[2].diceManager;
+
+
                     playerObjects[i].pawns = PlayersPawns[2].objectsArray;
 
                     for (int k = 0; k < playerObjects[i].pawns.Length; k++)
@@ -612,7 +625,19 @@ public class GameGUIController : MonoBehaviourPunCallbacks
                     string id = playerObjects[i].id;
 
                     // LUDO
-                    playerObjects[i].dice = PlayersDices[index];
+                    //playerObjects[i].dice = PlayersDices[index];
+
+                    if (playerObjects[i].dice == null)
+                        playerObjects[i].dice = new GameObject[4];
+
+                    playerObjects[i].dice[0] = PlayersDicesList[index].dices[0];
+                    playerObjects[i].dice[1] = PlayersDicesList[index].dices[1];
+                    playerObjects[i].dice[2] = PlayersDicesList[index].dices[2];
+                    playerObjects[i].dice[3] = PlayersDicesList[index].dices[3];
+
+                    playerObjects[i].diceManager = PlayersDicesList[index].diceManager;
+
+
                     playerObjects[i].pawns = PlayersPawns[index].objectsArray;
 
                     for (int k = 0; k < playerObjects[i].pawns.Length; k++)
@@ -632,7 +657,18 @@ public class GameGUIController : MonoBehaviourPunCallbacks
                 playerObjects[i].ChatbubbleImage = PlayersChatBubblesImage[index];
 
                 // LUDO
-                playerObjects[i].dice = PlayersDices[index];
+                //playerObjects[i].dice = PlayersDices[index];
+
+                if (playerObjects[i].dice == null)
+                    playerObjects[i].dice = new GameObject[4];
+
+                playerObjects[i].dice[0] = PlayersDicesList[index].dices[0];
+                playerObjects[i].dice[1] = PlayersDicesList[index].dices[1];
+                playerObjects[i].dice[2] = PlayersDicesList[index].dices[2];
+                playerObjects[i].dice[3] = PlayersDicesList[index].dices[3];
+
+                playerObjects[i].diceManager = PlayersDicesList[index].diceManager;
+
                 playerObjects[i].pawns = PlayersPawns[index].objectsArray;
 
                 for (int k = 0; k < playerObjects[i].pawns.Length; k++)
@@ -677,10 +713,6 @@ public class GameGUIController : MonoBehaviourPunCallbacks
 
         currentPlayerIndex = GameManager.Instance.firstPlayerInGame;
         GameManager.Instance.currentPlayer = playerObjects[currentPlayerIndex];
-
-
-
-
 
 
         GameManager.Instance.playerObjects = playerObjects;
@@ -1589,7 +1621,12 @@ public class GameGUIController : MonoBehaviourPunCallbacks
             controller.Active = false;
             controller.finished = true;
 
-            playerObjects[index].dice.SetActive(false);
+            //playerObjects[index].dice.SetActive(false);
+            playerObjects[index].dice[0].SetActive(false);
+            playerObjects[index].dice[1].SetActive(false);
+            playerObjects[index].dice[2].SetActive(false);
+            playerObjects[index].dice[3].SetActive(false);
+
 
             int position = playersFinished.Count;
             if (position == 1)
@@ -1857,49 +1894,6 @@ public class GameGUIController : MonoBehaviourPunCallbacks
 
             HandleMessage(chatMsg, isMine);
         }
-        //else if (eventCode == (byte)EnumPhoton.SendChatMessage)
-        //{
-        //    string[] message = ((string)content).Split(';');
-        //    string str = message[1];
-        //    string[] name = str.Split('|');
-
-        //    Debug.Log("======playerObjects======" + playerObjects.Count + "===========" + name[0] + "==========" + name[1]);
-
-        //    for (int i = 0; i < playerObjects.Count; i++)
-        //    {
-        //        if (playerObjects[i].id.Equals(name[1]))
-        //        {
-        //            Debug.Log("check ==" + playerObjects[i].ChatbubbleImage.gameObject.name);
-        //            playerObjects[i].ChatBubbleText.SetActive(true);
-        //            playerObjects[i].ChatbubbleImage.SetActive(false);
-        //            playerObjects[i].ChatBubbleText.GetComponent<Text>().text = message[0];
-        //            playerObjects[i].ChatBubble.GetComponent<Animator>().Play("MessageBubbleAnimation");
-        //        }
-        //    }
-        //}
-        //else if (eventCode == (byte)EnumPhoton.SendChatEmojiMessage)
-        //{
-        //    string[] message = ((string)content).Split(';');
-        //    Debug.Log("Received message " + message[0] + " from " + message[1]);
-
-        //    for (int i = 0; i < playerObjects.Count; i++)
-        //    {
-        //        if (playerObjects[i].id.Equals(message[1]))
-        //        {
-        //            playerObjects[i].ChatBubbleText.SetActive(false);
-        //            playerObjects[i].ChatbubbleImage.SetActive(true);
-        //            int index = int.Parse(message[0]);
-
-        //            if (index > emojiSprites.Length - 1)
-        //            {
-        //                index = emojiSprites.Length - 1; // Prevent index out of range
-        //            }
-
-        //            playerObjects[i].ChatbubbleImage.GetComponent<Image>().sprite = emojiSprites[index];
-        //            playerObjects[i].ChatBubble.GetComponent<Animator>().Play("MessageBubbleAnimation");
-        //        }
-        //    }
-        //}
         else if (eventCode == (byte)EnumPhoton.AddFriend)
         {
             if (PlayerPrefs.GetInt(StaticStrings.FriendsRequestesKey, 0) == 0)
@@ -1979,12 +1973,29 @@ public class GameGUIController : MonoBehaviourPunCallbacks
         }
         Debug.Log("SET TURN CALLED" + playerObjects[currentPlayerIndex].id);
 
+
         for (int i = 0; i < playerObjects.Count; i++)
         {
-            playerObjects[i].dice.GetComponent<GameDiceController>().EnableDiceShadow();
+            for (int j = 0; j < playerObjects[i].dice.Length; j++)
+            {
+                var diceObj = playerObjects[i].dice[j];
+
+                if (diceObj != null && diceObj.TryGetComponent<GameDiceController>(out var diceController))
+                {
+                    diceController.EnableDiceShadow();
+                }
+            }
         }
 
-        playerObjects[currentPlayerIndex].dice.GetComponent<GameDiceController>().DisableDiceShadow();
+        for (int i = 0; i < playerObjects[currentPlayerIndex].dice.Length; i++)
+        {
+            var diceObj = playerObjects[currentPlayerIndex].dice[i];
+
+            if (diceObj != null && diceObj.TryGetComponent<GameDiceController>(out var diceController))
+            {
+                diceController.DisableDiceShadow();
+            }
+        }
 
         GameManager.Instance.currentPlayer = playerObjects[currentPlayerIndex];
         if (GameManager.Instance.isTournament)
@@ -2194,7 +2205,12 @@ public class GameGUIController : MonoBehaviourPunCallbacks
         {
             ActivePlayersInRoom--;
             playerObjects[i].AvatarObject.GetComponent<PlayerAvatarController>().PlayerLeftRoom(true);
-            playerObjects[i].dice.SetActive(false);
+            //playerObjects[i].dice.SetActive(false);
+
+            playerObjects[i].dice[0].SetActive(false);
+            playerObjects[i].dice[1].SetActive(false);
+            playerObjects[i].dice[2].SetActive(false);
+            playerObjects[i].dice[3].SetActive(false);
 
             for (int j = 0; j < playerObjects[i].pawns.Length; j++)
             {
@@ -2242,8 +2258,6 @@ public class GameGUIController : MonoBehaviourPunCallbacks
                 ShowGameFinishWindow();
             }
         }
-
-
     }
 
     private IEnumerator ResetPhoton()
@@ -2267,8 +2281,6 @@ public class GameGUIController : MonoBehaviourPunCallbacks
 
         Debug.Log("Photon fully disconnected.");
     }
-
-
 
     private IEnumerator LeaveHistoryBot(string botid, string status)
     {
@@ -2333,10 +2345,6 @@ public class GameGUIController : MonoBehaviourPunCallbacks
         }
     }
 
-
-
-
-
     private IEnumerator UpdatePointsBot(string playerid, string points)
     {
 
@@ -2368,6 +2376,7 @@ public class GameGUIController : MonoBehaviourPunCallbacks
             }
         }
     }
+
     public void SetMute(bool isMuted)
     {
         if (isMuted)
@@ -2382,9 +2391,6 @@ public class GameGUIController : MonoBehaviourPunCallbacks
             // audioMixer.SetFloat("MasterVolume", 0f); // 0dB is the normal volume
         }
     }
-
-
-
 
     IEnumerator CreateHistoryOnJoin()
     {
@@ -2654,4 +2660,11 @@ public class ChatMessage
         time = System.DateTime.Now.ToString("HH:mm");
         this.actorNumber = actorNumber;
     }
+}
+
+[System.Serializable]
+public class PlayerDiceList
+{
+    public GameObject diceManager;
+    public List<GameObject> dices;
 }

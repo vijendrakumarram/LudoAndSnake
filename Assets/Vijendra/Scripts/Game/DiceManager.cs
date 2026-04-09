@@ -4,6 +4,7 @@ using UnityEngine;
 using Photon.Pun;
 using ExitGames.Client.Photon;
 using Photon.Realtime;
+using UnityEngine.UI;
 
 public class DiceManager : MonoBehaviourPun
 {
@@ -50,5 +51,26 @@ public class DiceManager : MonoBehaviourPun
         SendOptions sendOptions = new SendOptions { Reliability = true };
 
         PhotonNetwork.RaiseEvent((byte)EnumGame.DiceRoll, data, options, sendOptions);
+    }
+
+    public Button button;
+    public GameObject arrowObject;
+
+    private bool isUsed = false;
+
+    public void EnableShot()
+    {
+        if (isUsed) return;
+
+        button.gameObject.SetActive(true);
+        button.interactable = true;
+        arrowObject.SetActive(true);
+    }
+
+    public void DisableShot()
+    {
+        button.gameObject.SetActive(false);
+        button.interactable = false;
+        arrowObject.SetActive(false);
     }
 }
